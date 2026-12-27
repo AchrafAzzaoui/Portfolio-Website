@@ -1,6 +1,7 @@
 import ExperienceSection from "../experience/ExperienceSection";
+import ExperienceList from "../experience/ExperienceList";
 
-export default function AboutExperience() {
+export default function AboutExperience({ showAllExperience = false }: { showAllExperience?: boolean }) {
   return (
     <section
       className="flex flex-col items-center gap-section mt-section"
@@ -66,7 +67,12 @@ export default function AboutExperience() {
         </div>
       </div>
 
-      <ExperienceSection />
+      {showAllExperience ? (
+        <section id="experience" className="w-full max-w-measure">
+          <h2 className="mb-8 text-section font-semibold">Experience</h2>
+          <ExperienceList />
+        </section>
+      ) : <ExperienceSection />}
     </section>
   );
 }

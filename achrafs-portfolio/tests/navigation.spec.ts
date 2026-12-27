@@ -1,0 +1,137 @@
+import { expect, test } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.route("https://**/*", (route) => route.abort());
+});
+
+test("serves clean URLs, per-page metadata, and true 404 responses", async ({ request }) => {
+  const work = await request.get("/work/signlingo");
+  expect(work.status()).toBe(200);
+  const html = await work.text();
+  expect(html).toContain('<title>SignLingo: Real-Time ASL Gloss Translator and Feedback System | Achraf Azzaoui</title>');
+  expect(html).toContain('rel="canonical" href="https://achrafazzaoui.vercel.app/work/signlingo"');
+  expect(html).toContain('property="og:url" content="https://achrafazzaoui.vercel.app/work/signlingo"');
+
+  const slash = await request.get("/work/signlingo/?ref=test", { maxRedirects: 0 });
+  expect(slash.status()).toBe(308);
+  expect(slash.headers().location).toBe("/work/signlingo?ref=test");
+  expect((await request.get("/work/signlingo.html", { maxRedirects: 0 })).headers().location)
+    .toBe("/work/signlingo");
+
+  for (const path of ["/not-a-page", "/work/not-a-slug", "/writing/not-a-slug", "/work/SignLingo"]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(404);
+    const missingHtml = await response.text();
+    expect(missingHtml).toContain('<meta name="robots" content="noindex, follow">');
+    expect(missingHtml).not.toContain('rel="canonical"');
+  }
+  expect((await request.get("/assets/missing.js")).status()).toBe(404);
+  expect((await request.get("/profile.png")).headers()["content-type"]).toContain("image/png");
+  const writing = await request.get("/writing");
+  expect(writing.status()).toBe(200);
+  expect(await writing.text()).toContain('<meta name="robots" content="noindex, follow">');
+  const sitemap = await request.get("/sitemap.xml");
+  const xml = await sitemap.text();
+  expect(xml).toContain("<loc>https://achrafazzaoui.vercel.app/work/signlingo</loc>");
+  expect(xml).not.toContain("/writing</loc>");
+});
+
+test("loads each legacy project directly, including refresh and metadata", async ({ page }) => {
+  for (const [slug, heading] of [
+    ["rice-ems-scheduling-optimizer", /Rice EMS Scheduling Optimizer/],
+    ["signlingo", /SignLingo/],
+    ["protege", /Learning Platform/],
+    ["mlb-game-predictor", /MLB Game Predictor/],
+    ["portfolio-website", /Personal Portfolio Website/],
+  ] as const) {
+    expect((await page.goto(`/work/${slug}`))?.status()).toBe(200);
+    await expect(page.getByRole("heading", { name: heading, level: 1 })).toBeVisible();
+    await expect(page.getByRole("link", { name: "View code" })).toHaveAttribute("href", /^https:/);
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Work" }))
+      .toHaveAttribute("aria-current", "page");
+  }
+  expect((await page.reload())?.status()).toBe(200);
+  await expect(page.getByRole("heading", { name: "Personal Portfolio Website" })).toBeVisible();
+});
+
+test("restores scroll on back and resets scroll for a new page", async ({ page }) => {
+  await page.goto("/work");
+  const project = page.getByRole("link", { name: "Personal Portfolio Website", exact: true });
+  await project.evaluate((element) => element.scrollIntoView({ block: "center" }));
+  const y = await page.evaluate(() => window.scrollY);
+  expect(y).toBeGreaterThan(100);
+  await project.click();
+  await expect(page).toHaveURL("/work/portfolio-website");
+  await expect(page.getByRole("main")).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page).toHaveTitle("Personal Portfolio Website | Achraf Azzaoui");
+
+  await page.goBack();
+  await expect(page).toHaveURL("/work");
+  await expect.poll(() => page.evaluate((expected) => Math.abs(window.scrollY - expected), y)).toBeLessThan(5);
+  await page.goForward();
+  await expect(page.getByRole("heading", { name: "Personal Portfolio Website" })).toBeVisible();
+});
+
+test("keeps home fragments and cross-route contact links accessible", async ({ page }) => {
+  await page.goto("/#experience");
+  await expect(page.locator("#experience")).toBeInViewport();
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { name: /Open City Labs/ })).toBeVisible();
+  await page.getByRole("link", { name: "Contact", exact: true }).click();
+  await expect(page).toHaveURL("/#contact");
+  await expect(page.locator("#contact")).toBeFocused();
+  await expect(page.locator("#contact")).toBeInViewport();
+  await page.reload();
+  await expect(page.locator("#contact")).toBeInViewport();
+});
+
+test("provides a keyboard skip link and a résumé reachable from home", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+  await page.getByRole("link", { name: "View résumé" }).click();
+  await expect(page).toHaveURL("/resume");
+  await expect(page.getByRole("heading", { name: "Achraf Azzaoui", level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "aa270@rice.edu" })).toHaveAttribute("href", "mailto:aa270@rice.edu");
+  await page.emulateMedia({ media: "print", colorScheme: "dark" });
+  await expect(page.getByRole("banner")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeHidden();
+});
+
+test("offers keyboard-friendly mobile navigation and hides unreleased Writing", async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 760 });
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "Open menu" });
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Mobile menu" });
+    await expect(dialog.getByRole("button", { name: "Close menu" })).toBeFocused();
+    await expect(dialog.getByRole("link", { name: "Writing" })).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await dialog.getByRole("link", { name: "Work", exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole("main")).toBeFocused();
+    await expect(page).toHaveURL("/work");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
+});
+
+test("renders the not-found page and returns to a normal indexable home", async ({ page }) => {
+  expect((await page.goto("/writing/not-a-real-entry"))?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to home" }).click();
+  await expect(page).toHaveURL("/");
+  await expect(page.locator('head meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", "https://achrafazzaoui.vercel.app/");
+});

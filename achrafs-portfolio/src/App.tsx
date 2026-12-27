@@ -1,25 +1,35 @@
-import { MotionConfig } from "framer-motion";
-import Header from "./components/layout/Header.tsx";
-import MainLayout from "./components/layout/MainLayout.tsx";
-import HeroSection from "./components/hero/HeroSection.tsx";
-import AboutExperience from "./components/layout/AboutExperience.tsx";
-import ProjectSection from "./components/project/ProjectSection.tsx";
-import SkillsSection from "./components/skill/SkillsSection.tsx";
-import GithubStatsSection from "./components/github/GithubStatsSection.tsx";
-import ContactForm from "./components/contact/ContactSection.tsx";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+import SiteShell from "./components/layout/SiteShell";
+import Home from "./routes/Home";
+import { About, NotFound, Resume, Work, Writing } from "./routes/Pages";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <SiteShell />,
+    HydrateFallback: () => <p role="status" className="p-gutter">Loading page…</p>,
+    children: [
+      { index: true, element: <Home /> },
+      { path: "work", caseSensitive: true, element: <Work /> },
+      {
+        path: "work/:slug",
+        caseSensitive: true,
+        lazy: async () => ({ Component: (await import("./routes/Detail")).WorkDetail }),
+      },
+      { path: "writing", caseSensitive: true, element: <Writing /> },
+      {
+        path: "writing/:slug",
+        caseSensitive: true,
+        lazy: async () => ({ Component: (await import("./routes/Detail")).WritingDetail }),
+      },
+      { path: "about", caseSensitive: true, element: <About /> },
+      { path: "resume", caseSensitive: true, element: <Resume /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+]);
 
 export default function App() {
-  return (
-    <MotionConfig reducedMotion="user">
-      <Header />
-      <MainLayout>
-        <HeroSection />
-        <AboutExperience />
-        <SkillsSection />
-        <ProjectSection />
-        <GithubStatsSection />
-        <ContactForm />
-      </MainLayout>
-    </MotionConfig>
-  );
+  return <RouterProvider router={router} />;
 }

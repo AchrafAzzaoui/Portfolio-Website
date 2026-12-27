@@ -1,4 +1,5 @@
 import profileImage from "../../assets/Profile_Picture.png";
+import { Link } from "react-router";
 
 export default function HeroSection() {
   return (
@@ -13,6 +14,9 @@ export default function HeroSection() {
         <p className="text-prose text-fg-secondary mt-6">
           CS senior at Rice. SWE intern at Amazon, previously @ LinkedIn.
         </p>
+        <Link to="/resume" className="inline-link mt-4 inline-flex min-h-target items-center font-semibold">
+          View résumé
+        </Link>
       </div>
       <div className="relative w-full max-w-72 md:max-w-[21rem] justify-self-center">
         <div aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2 rounded-xl border border-control" />
