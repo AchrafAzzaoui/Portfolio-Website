@@ -24,6 +24,11 @@
     @apply outline outline-2 outline-offset-2 outline-focus;
   }
 
+  /* Navigation can focus a landmark without outlining the whole region. */
+  :where(main, section)[tabindex="-1"]:focus {
+    outline: none;
+  }
+
   ul,
   ol {
     list-style: none;
