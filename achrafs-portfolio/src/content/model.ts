@@ -1,6 +1,14 @@
 export const collections = ["work", "writing"] as const;
 export type Collection = (typeof collections)[number];
 
+export interface OutlineHeading {
+  id: string;
+  label: string;
+  level: 2 | 3;
+}
+
+export const sectionSlugOptions = { prefix: "section-" };
+
 interface Entry {
   slug: string;
   title: string;
@@ -11,8 +19,9 @@ interface Entry {
   draft: boolean;
   featured: boolean;
   related: string[];
-  hero?: { src: string; alt: string };
+  hero?: { src: string; alt: string; caption?: string };
   body: string;
+  outline: OutlineHeading[];
 }
 
 export interface WorkEntry extends Entry {

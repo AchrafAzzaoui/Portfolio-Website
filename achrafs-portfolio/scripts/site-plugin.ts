@@ -21,7 +21,7 @@ function renderHead(page: PageMetadata) {
   ].join("\n    ");
 }
 
-export function portfolioSite(): Plugin {
+export function portfolioSite(contentDirectory = "content"): Plugin {
   let root: string;
 
   return {
@@ -37,12 +37,12 @@ export function portfolioSite(): Plugin {
     },
     load(id) {
       if (id !== resolvedId) return;
-      const { files, published } = loadContent(root);
+      const { files, published } = loadContent(root, contentDirectory);
       files.forEach((file) => this.addWatchFile(file));
       return `export const publishedContent = ${JSON.stringify(published)};`;
     },
     configureServer(server) {
-      const contentDir = join(root, "content") + sep;
+      const contentDir = join(root, contentDirectory) + sep;
       server.watcher.on("all", (event, file) => {
         if (!["add", "change", "unlink"].includes(event) || !file.startsWith(contentDir) || !/\.mdx?$/i.test(file)) return;
         const content = server.moduleGraph.getModuleById(resolvedId);
@@ -58,7 +58,7 @@ export function portfolioSite(): Plugin {
           this.error("Cannot find the static HTML metadata placeholder.");
         }
         const html = template.source;
-        const pages = getSitePages(loadContent(root).published);
+        const pages = getSitePages(loadContent(root, contentDirectory).published);
         for (const page of [...pages, notFoundMetadata]) {
           const source = html.replace(marker, () => renderHead(page));
           if (page.path === "/") template.source = source;

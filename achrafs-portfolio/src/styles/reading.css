@@ -1,0 +1,154 @@
+@layer components {
+  .reading-page {
+    --reading-width: calc(var(--layout-measure) * 1.125);
+    /* The global header is one target, two 0.75rem paddings and a border. */
+    --reading-toc-top: calc(var(--layout-target) + 1.5rem + 1px);
+    @apply mx-auto max-w-[90rem] pt-8 sm:pt-12;
+    overflow-wrap: anywhere;
+  }
+
+  .reading-header,
+  .reading-content,
+  .reading-toc {
+    width: 100%;
+    max-width: var(--reading-width);
+    @apply mx-auto;
+  }
+
+  .reading-header {
+    @apply border-b border-line pb-6 sm:pb-8;
+  }
+
+  .reading-content {
+    @apply mt-7 min-w-0 space-y-8 sm:mt-9;
+  }
+
+  .reading-toc {
+    top: var(--reading-toc-top);
+    @apply sticky z-20 mt-4 self-start rounded-lg border border-control bg-page;
+  }
+
+  .reading-toc-panel {
+    @apply absolute inset-x-0 top-full mt-1.5 overflow-y-auto overscroll-contain rounded-lg border border-line bg-page p-1.5 shadow-lg;
+    max-height: min(50dvh, 23rem);
+  }
+
+  .reading-page--outlined .reading-content [id] {
+    scroll-margin-top: calc(var(--layout-target) + 0.5rem);
+  }
+
+  @media (min-width: 1200px) {
+    .reading-page--outlined {
+      @apply grid gap-x-8;
+      grid-template-columns: minmax(9rem, 1fr) minmax(0, var(--reading-width)) minmax(9rem, 1fr);
+    }
+
+    .reading-page--outlined :is(.reading-header, .reading-content) {
+      grid-column: 2;
+    }
+
+    .reading-page--outlined .reading-content {
+      grid-row: 2;
+    }
+
+    .reading-page--outlined .reading-content [id] {
+      scroll-margin-top: 0;
+    }
+
+    .reading-toc {
+      top: var(--layout-anchor-offset);
+      grid-column: 1;
+      grid-row: 2;
+      @apply mt-9 max-w-48 justify-self-end;
+    }
+  }
+
+  .markdown-body > * + * {
+    @apply mt-5;
+  }
+
+  .markdown-body :is(h2, h3, h4, h5, h6) {
+    @apply font-semibold leading-tight;
+  }
+
+  .markdown-body > :is(h2, h3, h4, h5, h6):not(:first-child) {
+    @apply mt-10;
+  }
+
+  .markdown-body h2 {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  .markdown-body h3 {
+    @apply text-xl;
+  }
+
+  .markdown-body li + li {
+    @apply mt-1.5;
+  }
+
+  .markdown-body ul {
+    @apply list-disc pl-6;
+  }
+
+  .markdown-body ol {
+    @apply list-decimal pl-6;
+  }
+
+  .markdown-body :not(pre) > code {
+    @apply rounded bg-surface-muted px-1 py-0.5 font-mono text-[0.88em];
+  }
+
+  .markdown-body pre,
+  .reading-table {
+    @apply overflow-x-auto rounded-lg border border-line;
+  }
+
+  .markdown-body pre {
+    @apply bg-surface-muted p-4 text-sm leading-relaxed sm:p-5;
+  }
+
+  .markdown-body table {
+    @apply w-full text-left text-sm;
+  }
+
+  .markdown-body tbody tr:nth-child(odd) {
+    @apply bg-surface;
+  }
+
+  .markdown-body :is(th, td) {
+    @apply border-b border-line px-3 py-2 align-top;
+    overflow-wrap: normal;
+  }
+
+  .markdown-body blockquote {
+    @apply border-l-2 border-control pl-4 text-fg-secondary;
+  }
+
+  .markdown-body figure img {
+    @apply rounded-lg;
+  }
+
+  .reading-caption,
+  .markdown-body figcaption {
+    @apply mt-2 text-sm leading-relaxed text-fg-secondary;
+  }
+
+  .markdown-body .footnotes {
+    @apply mt-10 border-t border-line pt-5 text-sm leading-relaxed text-fg-secondary;
+  }
+
+  .markdown-body .footnotes h2 {
+    @apply not-sr-only mb-3 text-lg text-fg;
+  }
+
+  @media print {
+    .reading-page--outlined {
+      display: block;
+    }
+
+    .reading-toc {
+      display: none;
+    }
+  }
+}

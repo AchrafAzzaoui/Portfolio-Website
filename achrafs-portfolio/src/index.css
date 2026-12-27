@@ -1,4 +1,5 @@
 @import "./styles/tokens.css";
+@import "./styles/reading.css";
 
 @tailwind base;
 @tailwind components;
@@ -73,41 +74,6 @@
            hover:bg-accent-wash transition-colors;
   }
 
-  .markdown-body > * + * {
-    @apply mt-4;
-  }
-
-  .markdown-body :is(h2, h3, h4) {
-    @apply mt-8 font-semibold;
-  }
-
-  .markdown-body h2 {
-    @apply text-2xl;
-  }
-
-  .markdown-body ul {
-    @apply list-disc pl-6;
-  }
-
-  .markdown-body ol {
-    @apply list-decimal pl-6;
-  }
-
-  .markdown-body pre {
-    @apply overflow-x-auto rounded-md bg-surface-muted p-4 text-sm;
-  }
-
-  .markdown-body table {
-    @apply block overflow-x-auto;
-  }
-
-  .markdown-body :is(th, td) {
-    @apply border border-line p-2;
-  }
-
-  .markdown-body blockquote {
-    @apply border-l-2 border-control pl-4;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
