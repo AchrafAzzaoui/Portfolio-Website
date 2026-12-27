@@ -140,7 +140,16 @@ test("keeps home fragments and cross-route contact links accessible", async ({ p
   await expect(page.getByRole("heading", { name: /AWS/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Open City Labs/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Skills" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Interests" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Interests" })).toHaveCount(0);
+  await expect(page.getByText("I worked at AWS in Fall 2026 and at LinkedIn in Summer 2026 as a software engineering intern.")).toBeVisible();
+  await expect(page.getByText("(visca barca!)")).toBeVisible();
+  await expect(page.getByText("I am planning a hashing project about distributing keys across servers.")).toBeVisible();
+  await expect(page.getByText("rack-level bill of materials")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /CodePath/ })).toBeVisible();
+  await expect(page.getByText("Building agentic AI tools")).toHaveCount(0);
+  await expect(page.getByText("Flex Labor")).toHaveCount(0);
+  await expect(page.getByText("Amazon")).toHaveCount(0);
+  await expect(page.getByText("Go · C · C++")).toBeVisible();
   await page.getByRole("link", { name: "Contact", exact: true }).click();
   await expect(page).toHaveURL("/#contact");
   await expect(page.locator("#contact")).toBeFocused();

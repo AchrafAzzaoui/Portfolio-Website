@@ -12,12 +12,53 @@ export function About() {
       <h1 className={titleClass}>About</h1>
       <div className="mt-6 space-y-4 text-prose">
         <p>
-          I am a senior at Rice University studying Computer Science. I work on backend
-          engineering, systems, and applied AI.
+          I am a senior at Rice University studying Computer Science. I worked at AWS in
+          Fall 2026 and at LinkedIn in Summer 2026 as a software engineering intern.
         </p>
         <p>
-          I was previously a software engineer intern at AWS and LinkedIn. I am looking
-          for 2027 new-grad software engineering roles.
+          I enjoy tackling difficult problems and thinking at the systems layer, whether
+          that means getting close to the hardware, like my educational Assembly
+          Visualizer for Computer Organization at Rice, or working through problems that
+          need a whiteboard and first-principles reasoning.
+        </p>
+        <p>
+          Some of my favorite problems have looked pretty distinct: building that
+          Assembly Visualizer, designing profitable algorithmic trading strategies for
+          the IMC Prosperity trading competition that are somehow not overfit, and
+          creating safe, stateful agent harnesses at LinkedIn.
+        </p>
+        <p>
+          I am planning a hashing project about distributing keys across servers. The
+          baseline is to implement several hashing strategies and compare how evenly they
+          spread keys, how many keys move when a server is added or removed, and what
+          lookup, membership updates, and routing metadata cost.
+        </p>
+        <p>
+          Outside of work, I love to read. I would highly recommend Michael Sandel's The
+          Tyranny of Merit: What's Become of the Common Good? I also love to play and
+          watch soccer (visca barca!). More books are on the{" "}
+          <Link to="/library" className="inline-link">Library</Link> page.
+        </p>
+        <p>
+          I am looking for 2027 new-grad software engineering roles. I am open to a wide
+          variety of domains and product areas; what matters most to me is getting to
+          work on hard problems with great engineers, particularly across backend
+          engineering, ML/AI, and infrastructure.
+        </p>
+        <p>
+          If you think I would be a good fit for your team, want to collaborate on a
+          project, or just want to chat, feel free to reach out at{" "}
+          <a className="inline-link" href="mailto:aa270@rice.edu">aa270@rice.edu</a>
+          {" "}or on{" "}
+          <a
+            className="inline-link"
+            href="https://www.linkedin.com/in/achraf-azzaoui/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          .
         </p>
         <Link to="/resume" className="inline-link inline-flex min-h-target items-center">View résumé</Link>
       </div>
@@ -30,35 +71,6 @@ export function About() {
       </section>
 
       <SkillsSection />
-
-      <section id="interests" className="mt-section">
-        <h2 className="text-section font-semibold">Interests</h2>
-        <div className="mt-4 space-y-4 text-prose">
-          <p>
-            I like problems that need a whiteboard and first-principles reasoning, from
-            computer systems to applied AI.
-          </p>
-          <p>
-            Outside of work I read and follow soccer. A book I recommend is Michael
-            Sandel’s The Tyranny of Merit. More books are on the{" "}
-            <Link to="/library" className="inline-link">Library</Link> page.
-          </p>
-          <p>
-            Reach me at{" "}
-            <a className="inline-link" href="mailto:aa270@rice.edu">aa270@rice.edu</a>
-            {" "}or on{" "}
-            <a
-              className="inline-link"
-              href="https://www.linkedin.com/in/achraf-azzaoui/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-            .
-          </p>
-        </div>
-      </section>
     </div>
   );
 }
