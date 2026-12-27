@@ -27,6 +27,8 @@ test("keeps the published writing archive empty and honest in the nav", async ({
   await expect(page.getByText("No notes have been published yet.")).toBeVisible();
 
   await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Backend engineering, systems, and applied AI." })).toBeVisible();
+  await expect(page.getByText("Previous SWE intern at AWS and LinkedIn.", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Writing", level: 2 })).toBeVisible();
   await expect(page.getByText("No writing has been published yet.")).toBeVisible();
 });

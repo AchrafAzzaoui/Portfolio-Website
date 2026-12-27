@@ -1,38 +1,26 @@
 import { skills } from "../../data/skills";
-import SkillCard from "./SkillCard";
+
+const labels: Record<string, string> = {
+  frontend: "Front-end",
+  backend: "Back-end",
+  database: "Data",
+  devops: "Infrastructure",
+  ml: "Machine learning",
+  other: "Tools",
+};
+
 export default function SkillsSection() {
-  const sortedSkills = [...skills].sort(
-    (a, b) => b.skills.length - a.skills.length
-  );
   return (
-    <section
-      className="flex flex-col items-center gap-12 mt-section"
-      id="skills"
-    >
-      <div className="max-w-7xl mx-auto w-full">
-        <h2 className="text-section font-semibold text-center">
-          Technical Skills
-        </h2>
-      </div>
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-auto w-full max-w-7xl">
-        {sortedSkills
-          .filter((skill) => skill.category !== "other")
-          .map((skill) => (
-            <SkillCard
-              key={skill.category}
-              category={skill.category}
-              skills={skill.skills}
-            />
-          ))}
-        <SkillCard
-          key="other"
-          category="other"
-          skills={
-            sortedSkills.find((skill) => skill.category === "other")?.skills ||
-            []
-          }
-        />
-      </section>
+    <section className="mt-section" id="skills">
+      <h2 className="text-section font-semibold">Skills</h2>
+      <dl className="mt-6 space-y-4">
+        {skills.map(({ category, skills: items }) => (
+          <div key={category} className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:gap-4">
+            <dt className="font-semibold">{labels[category] ?? category}</dt>
+            <dd className="text-fg-secondary">{items.map((skill) => skill.name).join(" · ")}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

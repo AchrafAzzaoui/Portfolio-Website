@@ -128,7 +128,11 @@ test("keeps home fragments and cross-route contact links accessible", async ({ p
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();
   await page.goto("/about");
+  await expect(page.getByRole("heading", { name: "Experience" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /AWS/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Open City Labs/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Skills" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Interests" })).toBeVisible();
   await page.getByRole("link", { name: "Contact", exact: true }).click();
   await expect(page).toHaveURL("/#contact");
   await expect(page.locator("#contact")).toBeFocused();

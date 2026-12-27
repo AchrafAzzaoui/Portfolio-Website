@@ -21,7 +21,9 @@ to `index.html`.
 
 `/resume` is a printable web résumé. Writing is in the nav, with pages for the
 full collection, articles, essays, and notes. Empty writing pages say that
-nothing is published yet. Old homepage fragments such as `/#about` still work.
+nothing is published yet. Home highlights EMS first. About has the full
+timeline, condensed skills, and interests. Old homepage fragments such as
+`/#about` still work.
 
 ## Markdown content
 
