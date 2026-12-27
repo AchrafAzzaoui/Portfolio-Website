@@ -2,7 +2,7 @@ import { skills } from "../../data/skills";
 
 const labels: Record<string, string> = {
   frontend: "Front-end",
-  backend: "Back-end",
+  backend: "Languages and backend",
   database: "Data",
   devops: "Infrastructure",
   ml: "Machine learning",

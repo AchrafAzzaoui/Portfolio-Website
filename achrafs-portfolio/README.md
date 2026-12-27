@@ -23,8 +23,8 @@ to `index.html`.
 full collection, articles, essays, notes, and the library. The writing gallery
 filters topics and types with multi-select menus. The first published article is
 Bridging the Gap: Bits, Bytes, and Everything Nice. Empty writing pages say that
-nothing is published yet. Home highlights EMS first. About has the full
-timeline, condensed skills, and interests. Old homepage fragments such as
+nothing is published yet. Home highlights EMS first. About has the longer
+narrative, full timeline, and condensed skills. Old homepage fragments such as
 `/#about` still work.
 
 ## Markdown content

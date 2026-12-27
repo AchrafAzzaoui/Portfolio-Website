@@ -48,7 +48,7 @@ export function getSitePages(content: PublishedContent): PageMetadata[] {
       description: libraryCopy.future.description,
       noindex: futureReadingBooks.length === 0,
     },
-    { path: "/about", title: "About", description: "Experience, skills, and interests of Achraf Azzaoui." },
+    { path: "/about", title: "About", description: "About Achraf Azzaoui: background, experience, and skills." },
     { path: "/resume", title: "Résumé", description: "Achraf Azzaoui’s education, engineering experience, and projects." },
     ...[...content.work, ...content.writing].map((entry): PageMetadata => ({
       path: entryPath(entry.collection, entry.slug),
