@@ -6,6 +6,7 @@ import { getRelatedEntry, workEntries, writingEntries } from "../content";
 import { entryPath, formatContentDate, type Collection, type ContentEntry } from "../content/model";
 import { projects, type Project } from "../data/projects";
 import { getImageUrl } from "../utils/getImageUrl";
+import { githubTabProps } from "../utils/githubLink";
 import { canonicalPath } from "./metadata";
 import { NotFound } from "./Pages";
 
@@ -20,8 +21,8 @@ function LegacyProject({ project }: { project: Project }) {
       <img className="aspect-video w-full rounded-card object-cover" src={getImageUrl(image)} alt={`${title} screenshot`} />
       <p className="text-fg-secondary">{skills.map((skill) => skill.name).join(" · ")}</p>
       <div className="flex flex-wrap gap-x-6">
-        {githubLink && <a className={linkStyle} href={githubLink}>View code</a>}
-        {demoLink && demoLink !== githubLink && <a className={linkStyle} href={demoLink}>Live demo</a>}
+        {githubLink && <a className={linkStyle} href={githubLink} {...githubTabProps(githubLink)}>View code</a>}
+        {demoLink && demoLink !== githubLink && <a className={linkStyle} href={demoLink} {...githubTabProps(demoLink)}>Live demo</a>}
       </div>
     </>
   );
@@ -54,14 +55,14 @@ function MarkdownEntry({ entry }: { entry: ContentEntry }) {
               delete attributes.node;
               return href?.startsWith("#") || (href?.startsWith("/") && !href.startsWith("//"))
                 ? <Link {...attributes} to={href} className="inline-link">{children}</Link>
-                : <a {...attributes} href={href} className="inline-link">{children}</a>;
+                : <a {...attributes} href={href} className="inline-link" {...githubTabProps(href)}>{children}</a>;
             },
           }}
         >{entry.body}</Markdown>
       </div>
       {entry.collection === "work" && entry.links.length > 0 && (
         <ul className="flex flex-wrap gap-x-6">
-          {entry.links.map(({ href, label }) => <li key={`${href}:${label}`}><a className={linkStyle} href={href}>{label}</a></li>)}
+          {entry.links.map(({ href, label }) => <li key={`${href}:${label}`}><a className={linkStyle} href={href} {...githubTabProps(href)}>{label}</a></li>)}
         </ul>
       )}
       {entry.related.length > 0 && (

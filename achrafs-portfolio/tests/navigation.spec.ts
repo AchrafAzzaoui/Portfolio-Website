@@ -46,7 +46,10 @@ test("loads each legacy project directly, including refresh and metadata", async
   ] as const) {
     expect((await page.goto(`/work/${slug}`))?.status()).toBe(200);
     await expect(page.getByRole("heading", { name: heading, level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: "View code" })).toHaveAttribute("href", /^https:/);
+    const viewCode = page.getByRole("link", { name: "View code" });
+    await expect(viewCode).toHaveAttribute("href", /^https:\/\/github\.com\//);
+    await expect(viewCode).toHaveAttribute("target", "_blank");
+    await expect(viewCode).toHaveAttribute("rel", "noopener noreferrer");
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Work" }))
       .toHaveAttribute("aria-current", "page");
   }

@@ -35,6 +35,8 @@ export default function CurrentProject({ repositories }: CurrentProjectProps) {
           {repo.url && (
             <a
               href={repo.url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-link group flex items-center"
             >
               View Project
