@@ -1,5 +1,4 @@
 import { entryPath, type PublishedContent } from "../content/model.ts";
-import { projects } from "../data/projects.ts";
 
 export const SITE_URL = "https://achrafazzaoui.vercel.app";
 
@@ -36,11 +35,6 @@ export function getSitePages(content: PublishedContent): PageMetadata[] {
     },
     { path: "/about", title: "About", description: "About Achraf Azzaoui, including experience and technical skills." },
     { path: "/resume", title: "Résumé", description: "Achraf Azzaoui’s education, engineering experience, and projects." },
-    ...projects.filter((project) => !content.work.some(({ slug }) => slug === project.slug)).map((project) => ({
-      path: entryPath("work", project.slug),
-      title: project.title,
-      description: project.description,
-    })),
     ...[...content.work, ...content.writing].map((entry): PageMetadata => ({
       path: entryPath(entry.collection, entry.slug),
       title: entry.title,

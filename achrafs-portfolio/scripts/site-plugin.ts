@@ -21,7 +21,8 @@ function renderHead(page: PageMetadata) {
   ].join("\n    ");
 }
 
-export function portfolioSite(contentDirectory = "content"): Plugin {
+export function portfolioSite(extraContentDirectories: string[] = []): Plugin {
+  const contentDirectories = ["content", ...extraContentDirectories];
   let root: string;
 
   return {
@@ -37,14 +38,15 @@ export function portfolioSite(contentDirectory = "content"): Plugin {
     },
     load(id) {
       if (id !== resolvedId) return;
-      const { files, published } = loadContent(root, contentDirectory);
+      const { files, published } = loadContent(root, contentDirectories);
       files.forEach((file) => this.addWatchFile(file));
       return `export const publishedContent = ${JSON.stringify(published)};`;
     },
     configureServer(server) {
-      const contentDir = join(root, contentDirectory) + sep;
+      const contentRoots = contentDirectories.map((directory) => join(root, directory) + sep);
       server.watcher.on("all", (event, file) => {
-        if (!["add", "change", "unlink"].includes(event) || !file.startsWith(contentDir) || !/\.mdx?$/i.test(file)) return;
+        if (!["add", "change", "unlink"].includes(event) || !contentRoots.some((directory) => file.startsWith(directory)) ||
+            !/\.mdx?$/i.test(file)) return;
         const content = server.moduleGraph.getModuleById(resolvedId);
         if (content) server.moduleGraph.invalidateModule(content);
         server.ws.send({ type: "full-reload" });
@@ -58,7 +60,7 @@ export function portfolioSite(contentDirectory = "content"): Plugin {
           this.error("Cannot find the static HTML metadata placeholder.");
         }
         const html = template.source;
-        const pages = getSitePages(loadContent(root, contentDirectory).published);
+        const pages = getSitePages(loadContent(root, contentDirectories).published);
         for (const page of [...pages, notFoundMetadata]) {
           const source = html.replace(marker, () => renderHead(page));
           if (page.path === "/") template.source = source;

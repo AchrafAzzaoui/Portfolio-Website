@@ -1,11 +1,9 @@
 import { Link } from "react-router";
 import AboutExperience from "../components/layout/AboutExperience";
 import ExperienceList from "../components/experience/ExperienceList";
-import ProjectSection from "../components/project/ProjectSection";
 import SkillsSection from "../components/skill/SkillsSection";
-import { workEntries, writingEntries } from "../content";
+import { archiveWork, writingEntries } from "../content";
 import { entryPath } from "../content/model";
-import { projects } from "../data/projects";
 
 const titleClass = "text-hero font-display font-semibold";
 
@@ -18,21 +16,6 @@ export function About() {
       </div>
       <AboutExperience showAllExperience />
       <SkillsSection />
-    </>
-  );
-}
-
-export function Work() {
-  const moreWork = workEntries.filter((entry) => !projects.some(({ slug }) => slug === entry.slug));
-  return (
-    <>
-      <h1 className={`${titleClass} pt-10`}>Work</h1>
-      <ProjectSection showAll />
-      {moreWork.length > 0 && (
-        <ul className="mt-8 space-y-3">
-          {moreWork.map((entry) => <li key={entry.slug}><Link className="inline-link" to={entryPath("work", entry.slug)}>{entry.title}</Link></li>)}
-        </ul>
-      )}
     </>
   );
 }
@@ -70,7 +53,7 @@ export function Resume() {
       <section>
         <h2 className="mb-4 text-2xl font-semibold">Projects</h2>
         <ul className="space-y-2">
-          {projects.map(({ slug, title }) => (
+          {archiveWork.map(({ slug, title }) => (
             <li key={slug}><Link to={entryPath("work", slug)} className="inline-link">{title}</Link></li>
           ))}
         </ul>

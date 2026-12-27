@@ -3,31 +3,11 @@ import ReadingMarkdown from "../components/article/ReadingMarkdown";
 import ReadingPage from "../components/article/ReadingPage";
 import { getRelatedEntry, workEntries, writingEntries } from "../content";
 import { entryPath, formatContentDate, type Collection, type ContentEntry } from "../content/model";
-import { projects, type Project } from "../data/projects";
-import { getImageUrl } from "../utils/getImageUrl";
 import { githubTabProps } from "../utils/githubLink";
 import { canonicalPath } from "./metadata";
 import { NotFound } from "./Pages";
 
 const linkStyle = "inline-link inline-flex min-h-target items-center";
-
-function LegacyProject({ project }: { project: Project }) {
-  const { title, description, image, skills, githubLink, demoLink } = project;
-  return (
-    <ReadingPage
-      collection="work"
-      title={title}
-      deck={description}
-      metadata={<p className="mt-5 text-sm text-fg-secondary">{skills.map((skill) => skill.name).join(" · ")}</p>}
-    >
-      <img className="w-full rounded-lg" src={getImageUrl(image)} alt={`${title} screenshot`} />
-      <div className="flex flex-wrap gap-x-6">
-        {githubLink && <a className={linkStyle} href={githubLink} {...githubTabProps(githubLink)}>View code</a>}
-        {demoLink && demoLink !== githubLink && <a className={linkStyle} href={demoLink} {...githubTabProps(demoLink)}>Live demo</a>}
-      </div>
-    </ReadingPage>
-  );
-}
 
 const formats: Record<ContentEntry["format"], string> = {
   "case-study": "Case study",
@@ -111,9 +91,7 @@ function Detail({ collection }: { collection: Collection }) {
 
   if (!slug || entryPath(collection, slug) !== canonicalPath(pathname)) return <NotFound />;
   const entry = (collection === "work" ? workEntries : writingEntries).find((item) => item.slug === slug);
-  const legacy = collection === "work" ? projects.find((project) => project.slug === slug) : undefined;
   if (entry) return <MarkdownEntry key={entryPath(collection, slug)} entry={entry} />;
-  if (legacy) return <LegacyProject project={legacy} />;
   return <NotFound />;
 }
 

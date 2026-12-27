@@ -1,15 +1,10 @@
 import { Link } from "react-router";
-import { projects } from "../../data/projects";
+import { archiveWork } from "../../content";
 import ProjectCard from "./ProjectCard";
 
 const HIGHLIGHT_COUNT = 3;
 
-export default function ProjectSection({ showAll = false }: { showAll?: boolean }) {
-  const visibleProjects = showAll
-    ? projects
-    : projects.slice(0, HIGHLIGHT_COUNT);
-  const hiddenCount = projects.length - HIGHLIGHT_COUNT;
-
+export default function ProjectSection() {
   return (
     <section
       className="flex flex-col items-center gap-12 mt-section"
@@ -21,15 +16,11 @@ export default function ProjectSection({ showAll = false }: { showAll?: boolean 
             Projects
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-auto w-full max-w-7xl items-stretch">
-            {visibleProjects.map((project) => (
-              <ProjectCard
-                {...project}
-                projectSkills={project.skills}
-                key={project.id}
-              />
+            {archiveWork.slice(0, HIGHLIGHT_COUNT).map((project) => (
+              <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
-          {!showAll && hiddenCount > 0 && (
+          {archiveWork.length > HIGHLIGHT_COUNT && (
             <div className="flex justify-center">
               <Link to="/work" className="inline-link inline-flex min-h-target items-center font-medium">
                 View all projects
