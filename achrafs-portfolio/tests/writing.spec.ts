@@ -97,9 +97,10 @@ test("lists the published article and keeps empty writing sections honest", asyn
 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Backend engineering, systems, and applied AI." })).toBeVisible();
-  await expect(page.getByText("Previous SWE intern at AWS and LinkedIn.", { exact: true })).toBeVisible();
+  await expect(page.getByText("I worked at AWS in Fall 2026 and at LinkedIn in Summer 2026 as a software engineering intern.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Writing", level: 2 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice" })).toBeVisible();
+  await expect(page.getByText("Article · November 2025")).toBeVisible();
   await expect(page.getByText("No writing has been published yet.")).toHaveCount(0);
 });
 
@@ -123,8 +124,7 @@ test("lists fixture writing in the garden layout and opens a detail page", async
   await page.goto(`${fixtureOrigin}/`);
   await expect(page.getByRole("heading", { name: "Writing", level: 2 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "A field guide to the reading layout" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Notes", level: 3 })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Fixture note on assignment" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Fixture note on assignment" })).toBeVisible();
 
   await page.goto(`${fixtureOrigin}/writing`);
   await expect(page.getByRole("heading", { name: "Essays", level: 2 })).toBeVisible();

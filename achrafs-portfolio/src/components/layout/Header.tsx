@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router";
+import { RESUME_PDF_PATH } from "../../data/resume";
 import WritingNav from "../writing/WritingNav";
-
-const primaryLinks = [
-  { to: "/about", label: "About" },
-  { to: "/resume", label: "Résumé" },
-];
 
 function NavigationLinks({ onNavigate, inlineWriting = false }: { onNavigate?: () => void; inlineWriting?: boolean }) {
   const linkStyle = "inline-flex min-h-target items-center font-medium hover:text-accent";
@@ -20,16 +16,22 @@ function NavigationLinks({ onNavigate, inlineWriting = false }: { onNavigate?: (
         Work
       </NavLink>
       <WritingNav onNavigate={onNavigate} inline={inlineWriting} />
-      {primaryLinks.map(({ to, label }) => (
-        <NavLink
-          key={to}
-          to={to}
-          onClick={onNavigate}
-          className={`${linkStyle} aria-[current=page]:text-accent aria-[current=page]:underline underline-offset-4`}
-        >
-          {label}
-        </NavLink>
-      ))}
+      <NavLink
+        to="/about"
+        onClick={onNavigate}
+        className={`${linkStyle} aria-[current=page]:text-accent aria-[current=page]:underline underline-offset-4`}
+      >
+        About
+      </NavLink>
+      <a
+        href={RESUME_PDF_PATH}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onNavigate}
+        className={linkStyle}
+      >
+        Résumé
+      </a>
       <Link to="/#contact" onClick={onNavigate} className={linkStyle}>Contact</Link>
     </>
   );

@@ -3,5 +3,20 @@
   "framework": "vite",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/resume", "destination": "/resume.pdf", "permanent": true },
+    { "source": "/resume.html", "destination": "/resume.pdf", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/resume.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Achraf_Azzaoui_Resume.pdf\""
+        }
+      ]
+    }
+  ]
 }

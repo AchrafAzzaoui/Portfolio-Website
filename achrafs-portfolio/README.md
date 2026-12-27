@@ -19,13 +19,14 @@ output to `dist`. `vercel.json` uses clean URLs. The build writes a page for
 each route, plus `sitemap.xml` and `404.html`. Do not add a catch-all rewrite
 to `index.html`.
 
-`/resume` is a printable web résumé. Writing is in the nav, with a menu for the
-full collection, articles, essays, notes, and the library. The writing gallery
-filters topics and types with multi-select menus. The first published article is
-Bridging the Gap: Bits, Bytes, and Everything Nice. Empty writing pages say that
-nothing is published yet. Home highlights EMS first. About has the longer
-narrative, full timeline, and condensed skills. Old homepage fragments such as
-`/#about` still work.
+`/resume.pdf` is the résumé PDF, and `/resume` redirects there. Writing is in the
+nav, with a menu for the full collection, articles, essays, notes, and the
+library. The writing gallery filters topics and types with multi-select menus.
+The first published article is Bridging the Gap: Bits, Bytes, and Everything
+Nice. Empty writing pages say that nothing is published yet. Home is a compact
+scan of intro, selected work, recent experience, writing, and contact. About has
+the longer narrative, full timeline, and condensed skills. `/#experience` and
+`/#contact` still land on the homepage.
 
 ## Markdown content
 

@@ -1,8 +1,7 @@
 import { Link } from "react-router";
 import ExperienceList from "../components/experience/ExperienceList";
 import SkillsSection from "../components/skill/SkillsSection";
-import { archiveWork } from "../content";
-import { entryPath } from "../content/model";
+import { RESUME_PDF_PATH } from "../data/resume";
 
 const titleClass = "text-hero font-display font-semibold";
 
@@ -60,7 +59,14 @@ export function About() {
           </a>
           .
         </p>
-        <Link to="/resume" className="inline-link inline-flex min-h-target items-center">View résumé</Link>
+        <a
+          href={RESUME_PDF_PATH}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-link inline-flex min-h-target items-center"
+        >
+          View résumé
+        </a>
       </div>
 
       <section id="experience" className="mt-section">
@@ -71,35 +77,6 @@ export function About() {
       </section>
 
       <SkillsSection />
-    </div>
-  );
-}
-
-export function Resume() {
-  return (
-    <div className="mx-auto max-w-measure space-y-10 pt-12 print:pt-0">
-      <div className="space-y-2">
-        <p>Résumé</p>
-        <h1 className={`${titleClass} print:text-3xl`}>Achraf Azzaoui</h1>
-        <p>Computer Science · Rice University</p>
-        <p className="flex flex-wrap gap-x-4">
-          <a className="inline-link" href="mailto:aa270@rice.edu">aa270@rice.edu</a>
-          <a className="inline-link" href="https://www.linkedin.com/in/achraf-azzaoui/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </p>
-        <button type="button" className="no-print inline-link min-h-target" onClick={() => window.print()}>Print or save as PDF</button>
-      </div>
-      <section>
-        <h2 className="mb-4 text-2xl font-semibold">Experience</h2>
-        <ExperienceList />
-      </section>
-      <section>
-        <h2 className="mb-4 text-2xl font-semibold">Projects</h2>
-        <ul className="space-y-2">
-          {archiveWork.map(({ slug, title }) => (
-            <li key={slug}><Link to={entryPath("work", slug)} className="inline-link">{title}</Link></li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

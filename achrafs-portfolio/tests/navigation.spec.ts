@@ -97,8 +97,11 @@ test("shows all five Work projects, EMS first, without a project dialog", async 
   await expect(page.getByRole("main").getByRole("img")).toHaveAttribute("src", "/rice-ems-calendar.png");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.goto("/#projects");
-  await expect(page.locator("#projects h3 a").first()).toHaveAttribute("href", "/work/rice-ems-scheduling-optimizer");
-  await expect(page.locator("#projects img").first()).toHaveAttribute("src", "/rice-ems-calendar.png");
+  await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
+  await expect(page.locator("#projects li a").first()).toHaveAttribute("href", "/work/rice-ems-scheduling-optimizer");
+  await expect(page.locator("#projects img")).toHaveCount(0);
+  await expect(page.locator("#projects").getByText("May 2025").first()).toBeVisible();
+  await expect(page.locator("#projects").getByText("January 2025")).toBeVisible();
 });
 
 test("publishes the SignLingo source and paper, not a duplicate demo link", async ({ page }) => {
@@ -135,6 +138,11 @@ test("restores scroll on back and resets scroll for a new page", async ({ page }
 test("keeps home fragments and cross-route contact links accessible", async ({ page }) => {
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();
+  await expect(page.locator("#experience").getByRole("heading", { name: "AWS" })).toBeVisible();
+  await expect(page.locator("#experience").getByText("Data center technician tool for rack-level bills of materials")).toBeVisible();
+  await expect(page.locator("#experience").getByRole("heading", { name: "RSM" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Skills" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "About", exact: true })).toHaveCount(0);
   await page.goto("/about");
   await expect(page.getByRole("heading", { name: "Experience" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /AWS/ })).toBeVisible();
@@ -154,6 +162,10 @@ test("keeps home fragments and cross-route contact links accessible", async ({ p
   await expect(page).toHaveURL("/#contact");
   await expect(page.locator("#contact")).toBeFocused();
   await expect(page.locator("#contact")).toBeInViewport();
+  await expect(page.locator("#contact").getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:aa270@rice.edu");
+  await expect(page.locator("#contact").getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/AchrafAzzaoui");
+  await expect(page.locator("#contact").getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/achraf-azzaoui/");
+  await expect(page.locator("#contact form")).toHaveCount(0);
   await page.reload();
   await expect(page.locator("#contact")).toBeInViewport();
 });
@@ -165,8 +177,13 @@ test("opens LinkedIn and GitHub in a new tab", async ({ page }) => {
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
   }
-  await page.goto("/resume");
-  await expect(page.getByRole("main").getByRole("link", { name: "LinkedIn" })).toHaveAttribute("target", "_blank");
+  const resume = await page.request.get("/resume", { maxRedirects: 0 });
+  expect(resume.status()).toBe(308);
+  expect(resume.headers().location).toBe("/resume.pdf");
+  const pdf = await page.request.get("/resume.pdf");
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()["content-type"]).toContain("pdf");
+  expect(pdf.headers()["content-disposition"]).toContain("Achraf_Azzaoui_Resume.pdf");
 });
 
 test("does not outline the whole page after a nav click", async ({ page }) => {
@@ -188,17 +205,22 @@ test("does not outline the whole page after a nav click", async ({ page }) => {
 
 test("provides a keyboard skip link and a résumé reachable from home", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Backend engineering, systems, and applied AI." })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
-  await page.getByRole("link", { name: "View résumé" }).click();
-  await expect(page).toHaveURL("/resume");
-  await expect(page.getByRole("heading", { name: "Achraf Azzaoui", level: 1 })).toBeVisible();
-  await expect(page.getByRole("link", { name: "aa270@rice.edu" })).toHaveAttribute("href", "mailto:aa270@rice.edu");
-  await page.emulateMedia({ media: "print", colorScheme: "dark" });
-  await expect(page.getByRole("banner")).toBeHidden();
-  await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeHidden();
+  const resumeButton = page.getByRole("link", { name: "View résumé" });
+  await expect(resumeButton).toHaveAttribute("href", "/resume.pdf");
+  await expect(resumeButton).toHaveAttribute("target", "_blank");
+  await expect(resumeButton).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.getByRole("link", { name: "More about me" })).toHaveAttribute("href", "/about");
+  const navResume = page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Résumé" });
+  await expect(navResume).toHaveAttribute("href", "/resume.pdf");
+  await expect(navResume).toHaveAttribute("target", "_blank");
+  await expect(page.getByText("I am a senior at Rice University studying Computer Science.")).toBeVisible();
+  await expect(page.getByText("Amazon")).toHaveCount(0);
+  await expect(page.getByText("currently working at AWS")).toHaveCount(0);
 });
 
 test("offers keyboard-friendly mobile navigation and Writing section links", async ({ page }) => {
