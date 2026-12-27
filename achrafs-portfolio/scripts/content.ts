@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import { collections, entryPath, type Collection, type PublishedContent } from "../src/content/model.ts";
+import { collections, entryPath, isWritingSectionSlug, type Collection, type PublishedContent } from "../src/content/model.ts";
 import { readingOutline } from "./outline.ts";
 
 const text = z.string().trim().min(1);
@@ -63,6 +63,9 @@ export function parseEntry(collection: Collection, filename: string, raw: string
       ? { collection, ...workSchema.parse(fields) } as const
       : { collection, ...writingSchema.parse(fields) } as const;
     if (filename !== `${metadata.slug}.md`) throw new Error("Slug must match the .md filename.");
+    if (collection === "writing" && isWritingSectionSlug(metadata.slug)) {
+      throw new Error("Slug is reserved for a writing section page.");
+    }
     if (metadata.updated && metadata.updated < metadata.published.slice(0, metadata.updated.length)) {
       throw new Error("Updated date must not precede the publication date.");
     }

@@ -6,18 +6,53 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://**/*", (route) => route.abort());
 });
 
-test("keeps the published writing archive empty and out of primary navigation", async ({ page }) => {
+test("keeps the published writing archive empty and honest in the nav", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/writing");
   await expect(page.getByRole("heading", { name: "Writing", level: 1 })).toBeVisible();
   await expect(page.getByText("No writing has been published yet.")).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Writing" })).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Writing" })).toBeVisible();
   await expect(page.getByRole("article")).toHaveCount(0);
   await expect(page.getByText("Rendezvous hashing")).toHaveCount(0);
   await expect(page.getByText("On consistent hashing")).toHaveCount(0);
+
+  await page.goto("/writing/articles");
+  await expect(page.getByRole("heading", { name: "Articles", level: 1 })).toBeVisible();
+  await expect(page.getByText("No articles have been published yet.")).toBeVisible();
+  await page.goto("/writing/essays");
+  await expect(page.getByRole("heading", { name: "Essays", level: 1 })).toBeVisible();
+  await expect(page.getByText("No essays have been published yet.")).toBeVisible();
+  await page.goto("/writing/notes");
+  await expect(page.getByRole("heading", { name: "Notes", level: 1 })).toBeVisible();
+  await expect(page.getByText("No notes have been published yet.")).toBeVisible();
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Writing", level: 2 })).toBeVisible();
+  await expect(page.getByText("No writing has been published yet.")).toBeVisible();
 });
 
 test("lists fixture writing newest first and opens a detail page", async ({ page, request }) => {
   expect((await request.get("/writing/archive-note")).status()).toBe(404);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${fixtureOrigin}/`);
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Writing" }).click();
+  await page.getByRole("menuitem", { name: "Articles" }).click();
+  await expect(page).toHaveURL(`${fixtureOrigin}/writing/articles`);
+  await expect(page.getByRole("heading", { name: "Articles", level: 1 })).toBeVisible();
+  await expect(page.getByRole("article").getByRole("heading")).toHaveText([
+    "A field guide to the reading layout",
+    "Fixture article with a cover",
+  ]);
+  await page.goto(`${fixtureOrigin}/writing/notes`);
+  await expect(page.getByRole("heading", { name: "Fixture note on assignment" })).toBeVisible();
+  await expect(page.getByRole("article")).toHaveCount(1);
+
+  await page.goto(`${fixtureOrigin}/`);
+  await expect(page.getByRole("heading", { name: "Writing", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A field guide to the reading layout" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Notes", level: 3 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Fixture note on assignment" })).toBeVisible();
+
   await page.goto(`${fixtureOrigin}/writing`);
   const titles = page.getByRole("article").getByRole("heading");
   await expect(titles).toHaveText([

@@ -34,6 +34,7 @@ Example body.`);
 test("checks shared fields, real dates, slugs, formats and project fields", () => {
   assert.throws(() => writing("impossible-date", "", "2025-02-29"), /real date/);
   assert.throws(() => writing("Uppercase"), /slug:/);
+  assert.throws(() => writing("articles"), /reserved for a writing section page/);
   assert.throws(() => writing("wrong-format", "", "2024-02-29", "blog"), /format:/);
   assert.throws(() => writing("bad-flag", "featured: maybe"), /featured:/);
   assert.throws(() => writing("bad-update", "updated: 2024-02-28"), /must not precede/);
@@ -62,6 +63,8 @@ test("omits drafts, keeps featured metadata and sorts by publication date", () =
     ["newest", false], ["oldest", true],
   ]);
   assert.ok(!getSitePages(published).some((page) => page.path === "/writing/draft"));
+  assert.equal(getSitePages(published).find((page) => page.path === "/writing/articles")?.noindex, false);
+  assert.equal(getSitePages(published).find((page) => page.path === "/writing/notes")?.noindex, true);
   const writingPage = getSitePages(published).find((page) => page.path === "/writing/newest");
   assert.equal(writingPage?.type, "article");
   assert.equal(metadataTags(writingPage!).find(([, name]) => name === "og:url")?.[2],

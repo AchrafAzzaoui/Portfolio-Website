@@ -1,19 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router";
-import { writingEntries } from "../../content";
+import WritingNav from "../writing/WritingNav";
 
 const primaryLinks = [
-  { to: "/work", label: "Work" },
-  ...(writingEntries.length ? [{ to: "/writing", label: "Writing" }] : []),
   { to: "/about", label: "About" },
   { to: "/resume", label: "Résumé" },
 ];
 
-function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
+function NavigationLinks({ onNavigate, inlineWriting = false }: { onNavigate?: () => void; inlineWriting?: boolean }) {
   const linkStyle = "inline-flex min-h-target items-center font-medium hover:text-accent";
   return (
     <>
+      <NavLink
+        to="/work"
+        onClick={onNavigate}
+        className={`${linkStyle} aria-[current=page]:text-accent aria-[current=page]:underline underline-offset-4`}
+      >
+        Work
+      </NavLink>
+      <WritingNav onNavigate={onNavigate} inline={inlineWriting} />
       {primaryLinks.map(({ to, label }) => (
         <NavLink
           key={to}
@@ -123,7 +129,7 @@ export default function Header() {
             <X aria-hidden="true" />
           </button>
           <nav aria-label="Primary" className="flex flex-col gap-2 text-xl">
-            <NavigationLinks onNavigate={closeMenu} />
+            <NavigationLinks onNavigate={closeMenu} inlineWriting />
           </nav>
           <div className="mt-4"><SocialLinks /></div>
         </div>
