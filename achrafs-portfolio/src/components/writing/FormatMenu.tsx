@@ -86,7 +86,7 @@ export default function FormatMenu({ value, formats, onChange }: Props) {
           id={menuId}
           role="menu"
           aria-label="Formats"
-          className="absolute right-0 z-30 mt-1 min-w-40 rounded-lg border border-line bg-page p-1 shadow-lg"
+          className="absolute left-0 z-30 mt-1 min-w-40 rounded-lg border border-line bg-page p-1 shadow-lg md:left-auto md:right-0"
         >
           {options.map((option) => (
             <li key={option} role="none">

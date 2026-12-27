@@ -97,6 +97,16 @@ for (const width of [320, 390]) {
     await page.goto(`${fixtureOrigin}/writing?view=grid`);
     await expect(page.getByRole("heading", { name: "Writing", level: 1 })).toBeVisible();
     await expect(page.getByRole("button", { name: "Grid view" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "All formats" }).click();
+    const menu = page.getByRole("menu", { name: "Formats" });
+    await expect(menu).toBeVisible();
+    const box = await menu.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    await expect(page.getByRole("menuitemradio", { name: "All formats" })).toBeVisible();
+    await expect(page.getByRole("menuitemradio", { name: "Notes" })).toBeVisible();
+    await page.keyboard.press("Escape");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await page.goto("/writing");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
