@@ -40,7 +40,8 @@ export function About() {
           </p>
           <p>
             Outside of work I read and follow soccer. A book I recommend is Michael
-            Sandel’s The Tyranny of Merit.
+            Sandel’s The Tyranny of Merit. More books are on the{" "}
+            <Link to="/library" className="inline-link">Library</Link> page.
           </p>
           <p>
             Reach me at{" "}

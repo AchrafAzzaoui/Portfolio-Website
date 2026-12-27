@@ -37,9 +37,10 @@ export function getSitePages(content: PublishedContent): PageMetadata[] {
     ...writingSections.map((section): PageMetadata => ({
       path: writingSectionPath(section.format),
       title: section.title,
-      description: `${section.title} by Achraf Azzaoui.`,
+      description: section.description,
       noindex: !content.writing.some((entry) => entry.format === section.format),
     })),
+    { path: "/library", title: "Library", description: "Books Achraf Azzaoui has read and recommends." },
     { path: "/about", title: "About", description: "Experience, skills, and interests of Achraf Azzaoui." },
     { path: "/resume", title: "Résumé", description: "Achraf Azzaoui’s education, engineering experience, and projects." },
     ...[...content.work, ...content.writing].map((entry): PageMetadata => ({

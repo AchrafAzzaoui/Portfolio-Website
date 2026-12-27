@@ -3,6 +3,7 @@ import { RouterProvider } from "react-router/dom";
 import SiteShell from "./components/layout/SiteShell";
 import Home from "./routes/Home";
 import { About, NotFound, Resume } from "./routes/Pages";
+import Library from "./routes/Library";
 import Work from "./routes/Work";
 import Writing from "./routes/Writing";
 
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
       { path: "writing/articles", caseSensitive: true, element: <Writing section="articles" /> },
       { path: "writing/essays", caseSensitive: true, element: <Writing section="essays" /> },
       { path: "writing/notes", caseSensitive: true, element: <Writing section="notes" /> },
+      { path: "library", caseSensitive: true, element: <Library /> },
       {
         path: "writing/:slug",
         caseSensitive: true,
