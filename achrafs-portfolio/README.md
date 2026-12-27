@@ -34,8 +34,8 @@ Dates are `YYYY-MM` or `YYYY-MM-DD`. Optional `updated` cannot be earlier than
 `published`.
 
 - Work uses `format: overview` or `format: case-study`, plus `role`, `stack`,
-  and `outcome`. Optional `links` are `{label, href}` pairs. The five migrated
-  projects keep their `/work/:slug` URLs.
+  and `outcome`. Optional `links` are `{label, href}` pairs. Dates mark when
+  projects first appeared on the portfolio. Work lists featured projects first.
 - Writing uses `format: article`, `format: essay`, or `format: note`.
 - Optional `hero` is `{src, alt, caption?}`. `src` is a root-relative image path.
 - `draft` and `featured` default to `false`. Drafts are not published.
