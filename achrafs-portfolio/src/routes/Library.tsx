@@ -41,10 +41,15 @@ function BookCard({ book }: { book: LibraryBook }) {
       rel="noopener noreferrer"
       className="group block"
     >
-      <div className="flex aspect-[2/3] max-w-[14.5rem] flex-col justify-between rounded-sm border border-line bg-accent-wash p-5 shadow-sm transition duration-300 group-hover:-translate-y-0.5 group-hover:opacity-80 group-hover:shadow-md">
-        <p className="font-display text-xl font-semibold leading-tight">{book.title}</p>
-        <p className="text-sm text-fg-secondary">{book.author}</p>
-      </div>
+      {book.cover ? (
+        <img
+          src={book.cover}
+          alt={`Cover of ${book.title}`}
+          className="aspect-[2/3] w-full max-w-[14.5rem] rounded-md object-cover shadow-sm transition duration-300 group-hover:-translate-y-0.5 group-hover:opacity-80 group-hover:shadow-md"
+        />
+      ) : (
+        <div className="aspect-[2/3] w-full max-w-[14.5rem] rounded-md border border-line bg-accent-wash shadow-sm transition duration-300 group-hover:-translate-y-0.5 group-hover:opacity-80 group-hover:shadow-md" />
+      )}
       <p className="mt-3 font-medium leading-snug transition-colors group-hover:text-library-hover">
         {label}
       </p>

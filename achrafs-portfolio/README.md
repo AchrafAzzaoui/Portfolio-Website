@@ -42,7 +42,7 @@ Dates are `YYYY-MM` or `YYYY-MM-DD`. Optional `updated` cannot be earlier than
 - Writing uses `format: article`, `format: essay`, or `format: note`.
   Published pieces are listed newest first. A card cover appears only when
   `hero` is set. Do not use `articles`, `essays`, or `notes` as a writing slug.
-  Books live in `src/data/books.ts`. Read and recommended books appear on `/library`. Planned books go in `futureReadingBooks` and appear on `/library/future-reading`.
+  Books live in `src/data/books.ts`. Read and recommended books appear on `/library`. Planned books go in `futureReadingBooks` and appear on `/library/future-reading`. Optional `cover` is a root-relative image path, such as `/library/tyranny-of-merit.png`. The title is shown below the card, not on the cover.
 - Optional `hero` is `{src, alt, caption?}`. `src` is a root-relative image path.
 - `draft` and `featured` default to `false`. Drafts are not published.
 - Optional `related` uses values like `work/signlingo`.

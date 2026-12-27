@@ -3,6 +3,7 @@ export interface LibraryBook {
   subtitle?: string;
   author: string;
   href: string;
+  cover?: string;
 }
 
 export const libraryBooks: LibraryBook[] = [
@@ -11,6 +12,7 @@ export const libraryBooks: LibraryBook[] = [
     subtitle: "What's Become of the Common Good?",
     author: "Michael J. Sandel",
     href: "https://books.google.com/books/about/The_Tyranny_of_Merit.html?id=RXBuzQEACAAJ",
+    cover: "/library/tyranny-of-merit.png",
   },
 ];
 
