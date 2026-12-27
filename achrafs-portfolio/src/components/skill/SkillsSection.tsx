@@ -6,11 +6,11 @@ export default function SkillsSection() {
   );
   return (
     <section
-      className="flex flex-col items-center gap-12 mt-16 md:mt-36"
+      className="flex flex-col items-center gap-12 mt-section"
       id="skills"
     >
       <div className="max-w-7xl mx-auto w-full">
-        <h2 className="text-5xl font-semibold text-fg text-center">
+        <h2 className="text-section font-semibold text-center">
           Technical Skills
         </h2>
       </div>

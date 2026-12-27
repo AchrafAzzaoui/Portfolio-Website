@@ -1,5 +1,17 @@
 # React + TypeScript + Vite
 
+## Visual foundation
+
+The site follows the visitor's light/dark system preference. The provisional
+palette, type scale, spacing, and reading measure are in `src/styles/tokens.css`.
+To try a different typeface, change the font import and `--font-site` in that file
+and update the font package dependency. Both Tailwind font utilities use that
+stack, with system fonts as a fallback. There is no runtime font picker.
+
+Check `npm run lint` and `npm run build`, then preview both color schemes at
+320 px, 390 px, 768 px, and desktop. Include keyboard focus on navigation,
+project dialogs, and contact form controls, and check reduced motion.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

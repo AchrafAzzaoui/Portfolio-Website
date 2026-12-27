@@ -1,38 +1,30 @@
 /** @type {import('tailwindcss').Config} */
-const defaultTheme = require("tailwindcss/defaultTheme");
-
 const rgb = (name) => `rgb(var(${name}) / <alpha-value>)`;
 
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-dark":
-          "linear-gradient(130deg, rgb(var(--color-page-start)) 0%, rgb(var(--color-page-mid)) 40%, rgb(var(--color-page-end)) 100%)",
-      },
       colors: {
         page: rgb("--color-page"),
         surface: {
           DEFAULT: rgb("--color-surface"),
-          raised: rgb("--color-surface-raised"),
           muted: rgb("--color-surface-muted"),
         },
         fg: {
           DEFAULT: rgb("--color-fg"),
           secondary: rgb("--color-fg-secondary"),
-          muted: rgb("--color-fg-muted"),
         },
         line: rgb("--color-line"),
+        control: rgb("--color-control"),
         overlay: rgb("--color-overlay"),
         accent: {
           DEFAULT: rgb("--color-accent"),
-          strong: rgb("--color-accent-strong"),
-          deep: rgb("--color-accent-deep"),
-          soft: rgb("--color-accent-soft"),
-          faint: rgb("--color-accent-faint"),
-          tint: rgb("--color-accent-tint"),
+          hover: rgb("--color-accent-hover"),
+          wash: rgb("--color-accent-wash"),
         },
+        "on-accent": rgb("--color-on-accent"),
+        focus: rgb("--color-focus"),
         danger: rgb("--color-danger"),
         skill: {
           frontend: rgb("--color-skill-frontend"),
@@ -44,20 +36,26 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Figtree", ...defaultTheme.fontFamily.sans],
-        display: ["Figtree", ...defaultTheme.fontFamily.sans],
+        sans: ["var(--font-site)"],
+        display: ["var(--font-site)"],
       },
       fontSize: {
         brand: ["1.4rem", { lineHeight: "1.75rem" }],
+        hero: ["var(--type-hero)", { lineHeight: "var(--leading-title)", letterSpacing: "var(--tracking-title)" }],
+        section: ["var(--type-section)", { lineHeight: "var(--leading-title)", letterSpacing: "var(--tracking-title)" }],
+        prose: ["var(--type-prose)", { lineHeight: "var(--leading-prose)" }],
+      },
+      spacing: {
+        gutter: "var(--layout-gutter)",
+        section: "var(--layout-section-gap)",
+        target: "var(--layout-target)",
       },
       maxWidth: {
         site: "100rem",
+        measure: "var(--layout-measure)",
       },
       borderRadius: {
         card: "1.6rem",
-      },
-      boxShadow: {
-        header: "0 4px 10px rgb(0 0 0 / 0.3)",
       },
     },
   },

@@ -1,4 +1,4 @@
-import "./index.css";
+import { MotionConfig } from "framer-motion";
 import Header from "./components/layout/Header.tsx";
 import MainLayout from "./components/layout/MainLayout.tsx";
 import HeroSection from "./components/hero/HeroSection.tsx";
@@ -10,7 +10,7 @@ import ContactForm from "./components/contact/ContactSection.tsx";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gradient-dark">
+    <MotionConfig reducedMotion="user">
       <Header />
       <MainLayout>
         <HeroSection />
@@ -20,6 +20,6 @@ export default function App() {
         <GithubStatsSection />
         <ContactForm />
       </MainLayout>
-    </div>
+    </MotionConfig>
   );
 }

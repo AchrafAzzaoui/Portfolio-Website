@@ -46,7 +46,14 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validateForm() || status === "submitting") return;
+    if (status === "submitting") return;
+    if (!validateForm()) {
+      const form = e.currentTarget;
+      requestAnimationFrame(() => {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      });
+      return;
+    }
 
     setStatus("submitting");
     try {
@@ -76,16 +83,17 @@ export default function ContactForm() {
 
   return (
     <section
-      className="flex flex-col items-center gap-12 mt-16 md:mt-36"
+      className="flex flex-col items-center gap-12 mt-section"
       id="contact"
     >
       <div className="max-w-3xl mx-auto w-full">
-        <h2 className="text-5xl font-semibold text-fg mb-12 text-center">
+        <h2 className="text-section font-semibold mb-8 text-center">
           Contact
         </h2>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
+              <label className="mb-1 block font-medium" htmlFor="name">Name</label>
               <input
                 type="text"
                 id="name"
@@ -93,13 +101,16 @@ export default function ContactForm() {
                 value={formState.name}
                 onChange={handleChange}
                 className="form-input px-4 py-3"
-                placeholder="Name"
+                autoComplete="name"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "name-error" : undefined}
               />
               {errors.name && (
-                <p className="mt-1 text-sm text-danger">{errors.name}</p>
+                <p className="mt-1 text-sm text-danger" id="name-error">{errors.name}</p>
               )}
             </div>
             <div>
+              <label className="mb-1 block font-medium" htmlFor="email">Email</label>
               <input
                 type="email"
                 id="email"
@@ -107,14 +118,17 @@ export default function ContactForm() {
                 value={formState.email}
                 onChange={handleChange}
                 className="form-input px-4 py-3"
-                placeholder="Email"
+                autoComplete="email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "email-error" : undefined}
               />
               {errors.email && (
-                <p className="mt-1 text-sm text-danger">{errors.email}</p>
+                <p className="mt-1 text-sm text-danger" id="email-error">{errors.email}</p>
               )}
             </div>
           </div>
           <div>
+            <label className="mb-1 block font-medium" htmlFor="message">Message</label>
             <textarea
               id="message"
               name="message"
@@ -122,24 +136,25 @@ export default function ContactForm() {
               value={formState.message}
               onChange={handleChange}
               className="form-input p-4 resize-none"
-              placeholder="Message"
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? "message-error" : undefined}
             />
             {errors.message && (
-              <p className="mt-1 text-sm text-danger">{errors.message}</p>
+                <p className="mt-1 text-sm text-danger" id="message-error">{errors.message}</p>
             )}
           </div>
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="w-full py-3 px-6 bg-accent-strong hover:bg-accent rounded-lg font-medium text-fg transition-colors duration-200 disabled:opacity-60"
+            className="w-full py-3 px-6 bg-accent hover:bg-accent-hover rounded-lg font-medium text-on-accent transition-colors disabled:opacity-60"
           >
             {status === "submitting" ? "Sending..." : "Send"}
           </button>
           {status === "success" && (
-            <p className="text-sm text-fg-secondary">Message sent.</p>
+            <p role="status" className="text-sm text-fg-secondary">Message sent.</p>
           )}
           {status === "error" && (
-            <p className="text-sm text-danger">
+            <p role="alert" className="text-sm text-danger">
               Couldn't send. Try again or email me.
             </p>
           )}

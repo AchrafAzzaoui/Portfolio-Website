@@ -1,0 +1,70 @@
+@import "@fontsource-variable/instrument-sans/wght.css";
+
+:root {
+  /* Change the font import and this stack together to swap the site typeface. */
+  --font-site: "Instrument Sans Variable", system-ui, sans-serif;
+  --type-hero: clamp(2.5rem, 1.65rem + 3.25vw, 4rem);
+  --type-section: clamp(2.125rem, 1.65rem + 1.65vw, 3rem);
+  --type-prose: 1.125rem;
+  --leading-title: 1.08;
+  --leading-prose: 1.65;
+  --tracking-title: -0.035em;
+
+  --layout-gutter: clamp(1rem, 5vw, 7rem);
+  --layout-section-gap: clamp(4rem, 10vw, 9rem);
+  --layout-measure: 68ch;
+  --layout-target: 2.75rem;
+  --layout-anchor-offset: 6rem;
+
+  /* Warm paper. RGB channels allow Tailwind's opacity modifiers. */
+  color-scheme: light;
+  --color-page: 248 247 243; /* #F8F7F3 */
+  --color-surface: 255 255 255;
+  --color-surface-muted: 232 234 227;
+  --color-fg: 35 42 41; /* #232A29 */
+  --color-fg-secondary: 90 102 98; /* #5A6662 */
+  --color-line: 217 221 214;
+  --color-control: 120 134 125;
+  --color-accent: 40 108 92; /* #286C5C */
+  --color-accent-hover: 32 86 73;
+  --color-accent-wash: 230 238 230;
+  --color-on-accent: 255 255 255;
+  --color-focus: 40 108 92;
+  --color-danger: 158 45 39;
+  --color-overlay: 21 24 22;
+
+  --color-skill-frontend: 31 98 77;
+  --color-skill-backend: 39 81 110;
+  --color-skill-database: 111 60 105;
+  --color-skill-devops: 109 76 25;
+  --color-skill-ml: 139 52 69;
+  --color-skill-other: 79 65 129;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Warm charcoal. */
+    color-scheme: dark;
+    --color-page: 32 31 29; /* #201F1D */
+    --color-surface: 42 41 38;
+    --color-surface-muted: 55 56 50;
+    --color-fg: 241 238 231; /* #F1EEE7 */
+    --color-fg-secondary: 184 179 168; /* #B8B3A8 */
+    --color-line: 65 68 61;
+    --color-control: 133 133 121;
+    --color-accent: 171 206 175; /* #ABCEAF */
+    --color-accent-hover: 194 222 196;
+    --color-accent-wash: 43 58 48;
+    --color-on-accent: 32 31 29;
+    --color-focus: 181 219 171;
+    --color-danger: 244 162 150;
+    --color-overlay: 0 0 0;
+
+    --color-skill-frontend: 159 213 184;
+    --color-skill-backend: 167 203 226;
+    --color-skill-database: 222 179 215;
+    --color-skill-devops: 224 198 139;
+    --color-skill-ml: 233 174 181;
+    --color-skill-other: 192 179 229;
+  }
+}
