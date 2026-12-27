@@ -59,7 +59,7 @@ export function Resume() {
         <p>Computer Science · Rice University</p>
         <p className="flex flex-wrap gap-x-4">
           <a className="inline-link" href="mailto:aa270@rice.edu">aa270@rice.edu</a>
-          <a className="inline-link" href="https://www.linkedin.com/in/achraf-azzaoui/">LinkedIn</a>
+          <a className="inline-link" href="https://www.linkedin.com/in/achraf-azzaoui/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
         <button type="button" className="no-print inline-link min-h-target" onClick={() => window.print()}>Print or save as PDF</button>
       </div>

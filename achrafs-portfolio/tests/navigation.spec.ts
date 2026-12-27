@@ -86,6 +86,26 @@ test("keeps home fragments and cross-route contact links accessible", async ({ p
   await expect(page.locator("#contact")).toBeInViewport();
 });
 
+test("opens LinkedIn and GitHub in a new tab", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["GitHub", "LinkedIn"] as const) {
+    const link = page.getByRole("banner").getByRole("link", { name });
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await page.goto("/resume");
+  await expect(page.getByRole("main").getByRole("link", { name: "LinkedIn" })).toHaveAttribute("target", "_blank");
+});
+
+test("does not outline the whole page after a nav click", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Work" }).click();
+  await expect(page).toHaveURL("/work");
+  await expect(page.getByRole("main")).toBeFocused();
+  const outline = await page.getByRole("main").evaluate((element) => getComputedStyle(element).outlineStyle);
+  expect(outline).toBe("none");
+});
+
 test("provides a keyboard skip link and a résumé reachable from home", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
