@@ -1,14 +1,16 @@
 import { Link } from "react-router";
 import { writingEntries } from "../../content";
-import { entryPath, formatContentDate } from "../../content/model";
-import { displayWritingLabel } from "../../writing/archive";
+import { writingSections } from "../../writing/archive";
+import { WritingNoteItem, WritingPieceCard, WritingSectionHeading } from "./WritingCards";
 
-const CARD_COUNT = 3;
-const NOTE_COUNT = 4;
+const CARD_COUNT = 4;
+const NOTE_COUNT = 6;
 
 export default function WritingPreview() {
-  const pieces = writingEntries.filter((entry) => entry.format !== "note").slice(0, CARD_COUNT);
+  const essays = writingEntries.filter((entry) => entry.format === "essay").slice(0, CARD_COUNT);
+  const articles = writingEntries.filter((entry) => entry.format === "article").slice(0, CARD_COUNT);
   const notes = writingEntries.filter((entry) => entry.format === "note").slice(0, NOTE_COUNT);
+  const longer = [...essays, ...articles];
 
   return (
     <section className="mx-auto mt-section w-full max-w-7xl" id="writing">
@@ -22,50 +24,47 @@ export default function WritingPreview() {
       {writingEntries.length === 0 ? (
         <p className="text-prose text-fg-secondary">No writing has been published yet.</p>
       ) : (
-        <div className="space-y-10">
-          {pieces.length > 0 && (
-            <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {pieces.map((entry) => (
-                <li key={entry.slug}>
-                  <Link to={entryPath("writing", entry.slug)} className="group block">
-                    {entry.hero && (
-                      <img
-                        className="mb-3 aspect-[3/2] w-full rounded-sm border border-line bg-surface object-cover"
-                        src={entry.hero.src}
-                        alt={entry.hero.alt}
-                        loading="lazy"
-                      />
-                    )}
-                    <p className="text-sm text-fg-secondary">{displayWritingLabel(entry.format)}</p>
-                    <h3 className="mt-1 text-xl font-semibold tracking-tight group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
-                      {entry.title}
-                    </h3>
-                    <time className="mt-2 block text-sm text-fg-secondary" dateTime={entry.published}>
-                      {formatContentDate(entry.published)}
-                    </time>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.9fr)] lg:gap-12">
+          <div className="space-y-10">
+            {essays.length > 0 && (
+              <div>
+                <WritingSectionHeading
+                  title="Essays"
+                  description={writingSections[1].description}
+                  to="/writing/essays"
+                  level={3}
+                />
+                <ul className="grid gap-6 sm:grid-cols-2">
+                  {essays.map((entry) => <li key={entry.slug}><WritingPieceCard entry={entry} /></li>)}
+                </ul>
+              </div>
+            )}
+            {articles.length > 0 && (
+              <div>
+                <WritingSectionHeading
+                  title="Articles"
+                  description={writingSections[0].description}
+                  to="/writing/articles"
+                  level={3}
+                />
+                <ul className="grid gap-6 sm:grid-cols-2">
+                  {articles.map((entry) => <li key={entry.slug}><WritingPieceCard entry={entry} /></li>)}
+                </ul>
+              </div>
+            )}
+            {longer.length === 0 && (
+              <p className="text-prose text-fg-secondary">No articles or essays have been published yet.</p>
+            )}
+          </div>
           {notes.length > 0 && (
             <div>
-              <h3 className="mb-3 text-lg font-semibold">Notes</h3>
-              <ul>
-                {notes.map((entry) => (
-                  <li key={entry.slug}>
-                    <Link
-                      to={entryPath("writing", entry.slug)}
-                      className="flex min-h-target items-baseline justify-between gap-4 border-b border-line py-3 hover:text-accent"
-                    >
-                      <span className="font-medium">{entry.title}</span>
-                      <time className="shrink-0 text-sm text-fg-secondary" dateTime={entry.published}>
-                        {formatContentDate(entry.published)}
-                      </time>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <WritingSectionHeading
+                title="Notes"
+                description={writingSections[2].description}
+                to="/writing/notes"
+                level={3}
+              />
+              {notes.map((entry) => <WritingNoteItem key={entry.slug} entry={entry} />)}
             </div>
           )}
         </div>

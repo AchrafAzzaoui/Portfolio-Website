@@ -33,9 +33,60 @@ export const defaultArchiveQuery: WritingArchiveQuery = {
 const formatSet = new Set<string>(writingFormats);
 
 export const writingSections = [
-  { slug: "articles", format: "article", title: "Articles", empty: "No articles have been published yet." },
-  { slug: "essays", format: "essay", title: "Essays", empty: "No essays have been published yet." },
-  { slug: "notes", format: "note", title: "Notes", empty: "No notes have been published yet." },
+  {
+    slug: "articles",
+    format: "article",
+    title: "Articles",
+    description: "Longer technical writing on systems, engineering, and applied AI.",
+    empty: "No articles have been published yet.",
+  },
+  {
+    slug: "essays",
+    format: "essay",
+    title: "Essays",
+    description: "Long-form writing with a point of view.",
+    empty: "No essays have been published yet.",
+  },
+  {
+    slug: "notes",
+    format: "note",
+    title: "Notes",
+    description: "Short notes on things I am still working through.",
+    empty: "No notes have been published yet.",
+  },
+] as const;
+
+export const writingMenu = [
+  {
+    to: "/writing",
+    title: "All writing",
+    description: "Articles, essays, and notes in one place.",
+    icon: "library",
+  },
+  {
+    to: "/writing/articles",
+    title: "Articles",
+    description: writingSections[0].description,
+    icon: "article",
+  },
+  {
+    to: "/writing/essays",
+    title: "Essays",
+    description: writingSections[1].description,
+    icon: "essay",
+  },
+  {
+    to: "/writing/notes",
+    title: "Notes",
+    description: writingSections[2].description,
+    icon: "note",
+  },
+  {
+    to: "/library",
+    title: "Library",
+    description: "Books I have read and recommend.",
+    icon: "book",
+  },
 ] as const;
 
 export function writingSectionBySlug(slug: string) {
@@ -46,13 +97,6 @@ export function displayWritingLabel(value: string) {
   if (value === "ai") return "AI";
   if (value === "all") return "All";
   return value.charAt(0).toUpperCase() + value.slice(1).replace(/-/g, " ");
-}
-
-export function formatMenuLabel(format: WritingFormatFilter) {
-  if (format === "all") return "All formats";
-  if (format === "article") return "Articles";
-  if (format === "essay") return "Essays";
-  return "Notes";
 }
 
 export function parseArchiveSearch(params: URLSearchParams): WritingArchiveQuery {

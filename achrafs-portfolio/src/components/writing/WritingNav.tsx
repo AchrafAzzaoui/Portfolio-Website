@@ -1,15 +1,25 @@
-import { ChevronDown } from "lucide-react";
+import {
+  BookOpen,
+  ChevronDown,
+  FileText,
+  Library,
+  NotebookPen,
+  Sprout,
+} from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router";
-import { writingSections } from "../../writing/archive";
+import { writingMenu } from "../../writing/archive";
 
-const items = [
-  { to: "/writing", label: "All writing" },
-  ...writingSections.map((section) => ({ to: `/writing/${section.slug}`, label: section.title })),
-];
+const icons = {
+  library: Library,
+  article: FileText,
+  essay: Sprout,
+  note: NotebookPen,
+  book: BookOpen,
+} as const;
 
 function writingPath(pathname: string) {
-  return pathname === "/writing" || pathname.startsWith("/writing/");
+  return pathname === "/writing" || pathname.startsWith("/writing/") || pathname === "/library";
 }
 
 export default function WritingNav({
@@ -46,27 +56,35 @@ export default function WritingNav({
       role={inline ? undefined : "menu"}
       aria-label="Writing"
       className={inline
-        ? "ml-4 flex flex-col gap-1 text-base"
-        : "absolute left-0 z-30 mt-1 min-w-40 rounded-lg border border-line bg-page p-1 shadow-lg"}
+        ? "mt-2 grid gap-1"
+        : "fixed left-1/2 top-[4.25rem] z-30 grid w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 grid-cols-1 gap-1 rounded-xl border border-line bg-page p-2 shadow-lg sm:grid-cols-2"}
     >
-      {items.map(({ to, label }) => (
-        <li key={to} role={inline ? undefined : "none"}>
-          <NavLink
-            to={to}
-            role={inline ? undefined : "menuitem"}
-            end
-            onClick={() => {
-              setOpen(false);
-              onNavigate?.();
-            }}
-            className={inline
-              ? `${linkStyle} aria-[current=page]:text-accent aria-[current=page]:underline underline-offset-4`
-              : "flex min-h-target w-full items-center rounded-md px-3 text-left text-sm hover:bg-accent-wash aria-[current=page]:font-semibold aria-[current=page]:text-accent"}
-          >
-            {label}
-          </NavLink>
-        </li>
-      ))}
+      {writingMenu.map(({ to, title, description, icon }) => {
+        const Icon = icons[icon];
+        return (
+          <li key={to} role={inline ? undefined : "none"}>
+            <NavLink
+              to={to}
+              role={inline ? undefined : "menuitem"}
+              aria-label={title}
+              end
+              onClick={() => {
+                setOpen(false);
+                onNavigate?.();
+              }}
+              className={inline
+                ? "flex min-h-target items-start gap-3 rounded-lg px-2 py-2 hover:bg-accent-wash aria-[current=page]:bg-accent-wash aria-[current=page]:text-accent"
+                : "flex min-h-target items-start gap-3 rounded-lg px-3 py-3 hover:bg-accent-wash aria-[current=page]:bg-accent-wash"}
+            >
+              <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
+              <span className="min-w-0">
+                <span className="block font-semibold">{title}</span>
+                <span className="mt-0.5 block text-sm font-normal leading-snug text-fg-secondary">{description}</span>
+              </span>
+            </NavLink>
+          </li>
+        );
+      })}
     </ul>
   );
 
