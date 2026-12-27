@@ -5,6 +5,28 @@ import { loadContent } from "./content.ts";
 import {
   getSitePages, metadataTags, metadataTitle, notFoundMetadata, SITE_URL, type PageMetadata,
 } from "../src/routes/metadata.ts";
+import { RESUME_DOWNLOAD_NAME, RESUME_PDF_PATH } from "../src/data/resume.ts";
+
+function handleResumeRequest(
+  req: { method?: string; url?: string },
+  res: {
+    writeHead: (status: number, headers: Record<string, string>) => { end: () => void };
+    setHeader: (name: string, value: string) => void;
+  },
+  next: () => void,
+) {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const [path, query] = (req.url ?? "/").split(/\?(.*)/s);
+  const search = query ? `?${query}` : "";
+  if (path === "/resume" || path === "/resume/" || path === "/resume.html") {
+    res.writeHead(308, { Location: `${RESUME_PDF_PATH}${search}` }).end();
+    return;
+  }
+  if (path === RESUME_PDF_PATH) {
+    res.setHeader("Content-Disposition", `inline; filename="${RESUME_DOWNLOAD_NAME}"`);
+  }
+  next();
+}
 
 const moduleId = "virtual:portfolio-content";
 const resolvedId = `\0${moduleId}`;
@@ -43,6 +65,7 @@ export function portfolioSite(extraContentDirectories: string[] = []): Plugin {
       return `export const publishedContent = ${JSON.stringify(published)};`;
     },
     configureServer(server) {
+      server.middlewares.use(handleResumeRequest);
       const contentRoots = contentDirectories.map((directory) => join(root, directory) + sep);
       server.watcher.on("all", (event, file) => {
         if (!["add", "change", "unlink"].includes(event) || !contentRoots.some((directory) => file.startsWith(directory)) ||
@@ -78,6 +101,7 @@ export function portfolioSite(extraContentDirectories: string[] = []): Plugin {
     configurePreviewServer(server) {
       const dist = resolve(root, server.config.build.outDir);
       // Mirror Vercel clean URLs and the custom 404 without a production catch-all rewrite.
+      server.middlewares.use(handleResumeRequest);
       server.middlewares.use((req, res, next) => {
         if (req.method !== "GET" && req.method !== "HEAD") return next();
         const [path, query] = (req.url ?? "/").split(/\?(.*)/s);

@@ -21,7 +21,7 @@ export const notFoundMetadata: PageMetadata = {
 
 export const homeMetadata: PageMetadata = {
   title: "Achraf Azzaoui | Software Engineer",
-  description: "Backend engineering, systems, and applied AI. Previous SWE intern at AWS and LinkedIn.",
+  description: "Backend engineering, systems, and applied AI. Software engineering intern at AWS in Fall 2026 and LinkedIn in Summer 2026.",
   path: "/",
 };
 
@@ -49,7 +49,6 @@ export function getSitePages(content: PublishedContent): PageMetadata[] {
       noindex: futureReadingBooks.length === 0,
     },
     { path: "/about", title: "About", description: "About Achraf Azzaoui: background, experience, and skills." },
-    { path: "/resume", title: "Résumé", description: "Achraf Azzaoui’s education, engineering experience, and projects." },
     ...[...content.work, ...content.writing].map((entry): PageMetadata => ({
       path: entryPath(entry.collection, entry.slug),
       title: entry.title,

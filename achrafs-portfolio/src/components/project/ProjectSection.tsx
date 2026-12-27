@@ -1,6 +1,7 @@
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import { archiveWork } from "../../content";
-import ProjectCard from "./ProjectCard";
+import { entryPath, formatContentDate } from "../../content/model";
 
 const HIGHLIGHT_COUNT = 3;
 const EMS_SLUG = "rice-ems-scheduling-optimizer";
@@ -11,22 +12,41 @@ export default function ProjectSection() {
   const highlights = [...(ems ? [ems] : []), ...rest].slice(0, HIGHLIGHT_COUNT);
 
   return (
-    <section className="mt-section flex flex-col items-center gap-12" id="projects">
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="flex flex-col gap-4 md:gap-6">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="text-section font-semibold">Work</h2>
-            <Link to="/work" className="inline-link inline-flex min-h-target items-center font-medium">
-              View all projects
-            </Link>
-          </div>
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-stretch gap-10 md:grid-cols-2 lg:grid-cols-3">
-            {highlights.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </div>
+    <section className="mx-auto mt-section w-full max-w-measure" id="projects">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2 className="text-section font-semibold">Selected work</h2>
+        <Link to="/work" className="inline-link inline-flex min-h-target items-center font-medium">
+          View all projects
+        </Link>
       </div>
+      <ul className="mt-6">
+        {highlights.map(({ slug, title, outcome, published }) => {
+          const titleId = `home-project-${slug}`;
+          return (
+            <li key={slug} className="border-t border-line">
+              <Link
+                to={entryPath("work", slug)}
+                aria-labelledby={titleId}
+                className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 py-5"
+              >
+                <div className="min-w-0 space-y-2">
+                  <h3
+                    id={titleId}
+                    className="text-xl font-semibold tracking-tight group-hover:text-accent group-hover:underline group-hover:underline-offset-4"
+                  >
+                    {title}
+                  </h3>
+                  <p className="text-fg-secondary">{outcome}</p>
+                  <time className="block text-sm text-fg-secondary" dateTime={published}>
+                    {formatContentDate(published)}
+                  </time>
+                </div>
+                <ArrowUpRight aria-hidden="true" className="mt-1 size-5 shrink-0 text-accent" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

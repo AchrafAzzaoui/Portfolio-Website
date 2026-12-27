@@ -2,7 +2,7 @@ import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import SiteShell from "./components/layout/SiteShell";
 import Home from "./routes/Home";
-import { About, NotFound, Resume } from "./routes/Pages";
+import { About, NotFound } from "./routes/Pages";
 import Library from "./routes/Library";
 import Work from "./routes/Work";
 import Writing from "./routes/Writing";
@@ -32,7 +32,6 @@ const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import("./routes/Detail")).WritingDetail }),
       },
       { path: "about", caseSensitive: true, element: <About /> },
-      { path: "resume", caseSensitive: true, element: <Resume /> },
       { path: "*", element: <NotFound /> },
     ],
   },

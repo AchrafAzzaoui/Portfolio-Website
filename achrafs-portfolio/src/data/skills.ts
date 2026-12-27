@@ -1,12 +1,3 @@
-import { FaCss3Alt } from "react-icons/fa";
-import { CiServer } from "react-icons/ci";
-import { ReactNode } from "react";
-import { createElement } from "react";
-import { FaDatabase } from "react-icons/fa";
-import { FaDocker } from "react-icons/fa";
-import { FaPython } from "react-icons/fa6";
-import { MdMiscellaneousServices } from "react-icons/md";
-
 export type Category =
   | "frontend"
   | "backend"
@@ -15,41 +6,6 @@ export type Category =
   | "ml"
   | "other";
 
-export const tagColorSystem: Record<
-  Category,
-  { background: string; text: string; icon?: ReactNode }
-> = {
-  frontend: {
-    background: "bg-skill-frontend/20",
-    text: "text-skill-frontend",
-    icon: createElement(FaCss3Alt),
-  },
-  backend: {
-    background: "bg-skill-backend/20",
-    text: "text-skill-backend",
-    icon: createElement(CiServer),
-  },
-  database: {
-    background: "bg-skill-database/20",
-    text: "text-skill-database",
-    icon: createElement(FaDatabase),
-  },
-  devops: {
-    background: "bg-skill-devops/20",
-    text: "text-skill-devops",
-    icon: createElement(FaDocker),
-  },
-  ml: {
-    background: "bg-skill-ml/20",
-    text: "text-skill-ml",
-    icon: createElement(FaPython),
-  },
-  other: {
-    background: "bg-skill-other/20",
-    text: "text-skill-other",
-    icon: createElement(MdMiscellaneousServices),
-  },
-};
 export interface Skill {
   name: string;
   category: Category;
