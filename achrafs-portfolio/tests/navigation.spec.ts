@@ -35,6 +35,7 @@ test("serves clean URLs, per-page metadata, and true 404 responses", async ({ re
   expect((await request.get("/writing/essays"))?.status()).toBe(200);
   expect((await request.get("/writing/notes"))?.status()).toBe(200);
   expect((await request.get("/library"))?.status()).toBe(200);
+  expect((await request.get("/library/future-reading"))?.status()).toBe(200);
   const sitemap = await request.get("/sitemap.xml");
   const xml = await sitemap.text();
   expect(xml).toContain("<loc>https://achrafazzaoui.vercel.app/work/signlingo</loc>");
@@ -199,7 +200,7 @@ test("offers keyboard-friendly mobile navigation and Writing section links", asy
     await expect(dialog.getByRole("link", { name: "Essays" })).toBeVisible();
     await expect(dialog.getByRole("link", { name: "Notes" })).toBeVisible();
     await expect(dialog.getByRole("link", { name: "Library" })).toBeVisible();
-    await expect(dialog.getByText("Books I have read and recommend.")).toBeVisible();
+    await expect(dialog.getByText("Books that have left a significant impression on me, and that I would recommend.")).toBeVisible();
     await expect(dialog.getByRole("link", { name: "About" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();

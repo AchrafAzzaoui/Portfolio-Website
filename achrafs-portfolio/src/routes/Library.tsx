@@ -1,37 +1,84 @@
-import { libraryBooks } from "../data/books";
+import { Link } from "react-router";
+import {
+  futureReadingBooks,
+  libraryBooks,
+  libraryCopy,
+  type LibraryBook,
+} from "../data/books";
 
-export default function Library() {
+const shelves = {
+  library: { ...libraryCopy.library, books: libraryBooks },
+  future: { ...libraryCopy.future, books: futureReadingBooks },
+} as const;
+
+function ShelfTitle({
+  shelf,
+  current,
+}: {
+  shelf: keyof typeof shelves;
+  current: keyof typeof shelves;
+}) {
+  const item = shelves[shelf];
+  if (shelf === current) {
+    return <span className="text-fg">{item.title}</span>;
+  }
+  return (
+    <Link
+      to={item.path}
+      className="text-[0.82em] text-fg-secondary/70 transition-colors duration-300 hover:text-library-hover"
+    >
+      {item.title}
+    </Link>
+  );
+}
+
+function BookCard({ book }: { book: LibraryBook }) {
+  const label = book.subtitle ? `${book.title}: ${book.subtitle}` : book.title;
+  return (
+    <a
+      href={book.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block"
+    >
+      <div className="flex aspect-[2/3] max-w-[14.5rem] flex-col justify-between rounded-sm border border-line bg-accent-wash p-5 shadow-sm transition duration-300 group-hover:-translate-y-0.5 group-hover:opacity-80 group-hover:shadow-md">
+        <p className="font-display text-xl font-semibold leading-tight">{book.title}</p>
+        <p className="text-sm text-fg-secondary">{book.author}</p>
+      </div>
+      <p className="mt-3 font-medium leading-snug transition-colors group-hover:text-library-hover">
+        {label}
+      </p>
+      <p className="mt-1 text-sm text-fg-secondary">{book.author}</p>
+    </a>
+  );
+}
+
+export default function Library({ shelf = "library" }: { shelf?: keyof typeof shelves }) {
+  const current = shelves[shelf];
+
   return (
     <div className="mx-auto max-w-[68rem]">
-      <header className="pb-8 pt-12 md:pb-12 md:pt-16">
-        <h1 className="text-hero font-semibold">Library</h1>
-        <p className="mt-4 max-w-[40ch] text-prose text-fg-secondary">
-          Books I have read and recommend.
+      <header className="pb-10 pt-12 md:pb-14 md:pt-16">
+        <h1 className="flex flex-wrap items-baseline gap-x-3 font-serif text-hero font-semibold tracking-tight">
+          <sup className="relative -top-3 mr-0.5 text-[0.38em] font-sans font-medium text-fg-secondary">
+            {current.books.length}
+          </sup>
+          <ShelfTitle shelf="library" current={shelf} />
+          <span aria-hidden="true" className="text-fg-secondary">|</span>
+          <ShelfTitle shelf="future" current={shelf} />
+        </h1>
+        <p className="mt-3 max-w-[42ch] text-prose text-fg-secondary">
+          {current.description}
         </p>
       </header>
 
-      {libraryBooks.length === 0 ? (
-        <p className="pt-8 text-prose text-fg-secondary">No books have been added yet.</p>
+      {current.books.length === 0 ? (
+        <p className="pt-4 text-prose text-fg-secondary">{current.empty}</p>
       ) : (
-        <ul className="grid grid-cols-1 gap-x-8 gap-y-12 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-          {libraryBooks.map((book) => (
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-12 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+          {current.books.map((book) => (
             <li key={book.title}>
-              <a
-                href={book.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="flex aspect-[2/3] max-w-xs flex-col justify-between rounded-sm border border-line bg-accent-wash p-5 shadow-sm transition-transform group-hover:-translate-y-0.5 group-hover:shadow-md sm:max-w-none">
-                  <p className="font-display text-xl font-semibold leading-tight">{book.title}</p>
-                  <p className="text-sm text-fg-secondary">{book.author}</p>
-                </div>
-                <p className="mt-3 font-medium group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
-                  {book.title}
-                  {book.subtitle ? `: ${book.subtitle}` : ""}
-                </p>
-                <p className="mt-1 text-sm text-fg-secondary">{book.author}</p>
-              </a>
+              <BookCard book={book} />
             </li>
           ))}
         </ul>

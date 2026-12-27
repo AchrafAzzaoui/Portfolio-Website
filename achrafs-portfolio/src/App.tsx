@@ -25,6 +25,7 @@ const router = createBrowserRouter([
       { path: "writing/essays", caseSensitive: true, element: <Writing section="essays" /> },
       { path: "writing/notes", caseSensitive: true, element: <Writing section="notes" /> },
       { path: "library", caseSensitive: true, element: <Library /> },
+      { path: "library/future-reading", caseSensitive: true, element: <Library shelf="future" /> },
       {
         path: "writing/:slug",
         caseSensitive: true,

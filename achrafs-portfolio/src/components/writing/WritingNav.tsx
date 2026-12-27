@@ -19,7 +19,7 @@ const icons = {
 } as const;
 
 function writingPath(pathname: string) {
-  return pathname === "/writing" || pathname.startsWith("/writing/") || pathname === "/library";
+  return pathname === "/writing" || pathname.startsWith("/writing/") || pathname === "/library" || pathname.startsWith("/library/");
 }
 
 export default function WritingNav({

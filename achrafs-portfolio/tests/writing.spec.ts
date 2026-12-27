@@ -23,7 +23,7 @@ test("keeps the published writing archive empty and honest in the nav", async ({
   await expect(menu.getByRole("menuitem", { name: "Notes" })).toBeVisible();
   await expect(menu.getByText("Short notes on things I am still working through.")).toBeVisible();
   await expect(menu.getByRole("menuitem", { name: "Library" })).toBeVisible();
-  await expect(menu.getByText("Books I have read and recommend.")).toBeVisible();
+  await expect(menu.getByText("Books that have left a significant impression on me, and that I would recommend.")).toBeVisible();
   const menuBox = await menu.boundingBox();
   expect(menuBox).not.toBeNull();
   expect(menuBox!.x).toBeGreaterThanOrEqual(0);
@@ -50,10 +50,18 @@ test("keeps the published writing archive empty and honest in the nav", async ({
   await expect(page.getByText("No notes have been published yet.")).toBeVisible();
 
   await page.goto("/library");
-  await expect(page.getByRole("heading", { name: "Library", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Library/, level: 1 })).toBeVisible();
+  await expect(page.locator("#main-content").getByText("Books that have left a significant impression on me, and that I would recommend.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Future reading" })).toBeVisible();
   await expect(page.getByRole("link", { name: /The Tyranny of Merit/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /The Tyranny of Merit/ })).toHaveAttribute("target", "_blank");
   await expect(page.getByRole("link", { name: /The Tyranny of Merit/ })).toHaveAttribute("rel", "noopener noreferrer");
+  await page.getByRole("link", { name: "Future reading" }).click();
+  await expect(page).toHaveURL("/library/future-reading");
+  await expect(page.getByRole("heading", { name: /Future reading/, level: 1 })).toBeVisible();
+  await expect(page.locator("#main-content").getByText("Books I want to read next.")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("No books have been added yet.")).toBeVisible();
+  await expect(page.getByRole("link", { name: /The Tyranny of Merit/ })).toHaveCount(0);
 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Backend engineering, systems, and applied AI." })).toBeVisible();
@@ -142,7 +150,10 @@ for (const width of [320, 390]) {
     await page.goto("/writing");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await page.goto("/library");
-    await expect(page.getByRole("heading", { name: "Library", level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Library/, level: 1 })).toBeVisible();
+    await page.goto("/library/future-reading");
+    await expect(page.getByRole("heading", { name: /Future reading/, level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }

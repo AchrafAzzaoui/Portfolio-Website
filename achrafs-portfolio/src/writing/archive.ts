@@ -84,7 +84,7 @@ export const writingMenu = [
   {
     to: "/library",
     title: "Library",
-    description: "Books I have read and recommend.",
+    description: "Books that have left a significant impression on me, and that I would recommend.",
     icon: "book",
   },
 ] as const;

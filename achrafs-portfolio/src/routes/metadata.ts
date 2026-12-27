@@ -1,4 +1,5 @@
 import { entryPath, writingSectionPath, type PublishedContent } from "../content/model.ts";
+import { futureReadingBooks, libraryCopy } from "../data/books.ts";
 import { writingSections } from "../writing/archive.ts";
 
 export const SITE_URL = "https://achrafazzaoui.vercel.app";
@@ -40,7 +41,13 @@ export function getSitePages(content: PublishedContent): PageMetadata[] {
       description: section.description,
       noindex: !content.writing.some((entry) => entry.format === section.format),
     })),
-    { path: "/library", title: "Library", description: "Books Achraf Azzaoui has read and recommends." },
+    { path: "/library", title: "Library", description: libraryCopy.library.description },
+    {
+      path: "/library/future-reading",
+      title: "Future reading",
+      description: libraryCopy.future.description,
+      noindex: futureReadingBooks.length === 0,
+    },
     { path: "/about", title: "About", description: "Experience, skills, and interests of Achraf Azzaoui." },
     { path: "/resume", title: "Résumé", description: "Achraf Azzaoui’s education, engineering experience, and projects." },
     ...[...content.work, ...content.writing].map((entry): PageMetadata => ({
