@@ -7,6 +7,8 @@ format: article
 tags: [systems, engineering]
 ---
 
+Originally published on [Medium](https://medium.com/@aa270/bridging-the-gap-bits-bytes-and-everything-nice-38f089573ac8).
+
 This is the first article in a series aimed at demystifying core computer systems topics by showing how they can directly impact and enhance real-world software development. If you haven’t taken a low-level systems class yet, I hope this series motivates you to peek behind the abstraction of high-level languages like Python and JavaScript, and of our favourite web frameworks (React, anyone?), to understand the *why* behind how things work.
 
 I’m writing this because just a year ago, I was the target audience. I was sitting in my Computer Organisation class, doing a false cost-benefit analysis between attending lectures and spending my time learning React and building a side project to help me stand out in the job market. This kind of college-as-vocational-program mindset has always been popular, and in my opinion, has grown significantly amid fear-mongering about AI replacing developer roles.
@@ -245,5 +247,3 @@ Neural networks function by making incremental parameter adjustments using gradi
 BF16 utilizes half the memory of FP32, requires half the memory bandwidth, and enables the development of simpler and faster hardware. Google’s TPUs, NVIDIA’s modern GPUs, and many AI accelerators now natively support BF16. As a result, models can be trained more rapidly with negligible loss in accuracy. This exemplifies systems thinking: by understanding the function of each bit, engineers determined that all 23 mantissa bits were unnecessary for neural networks. Reducing the mantissa by 16 bits resulted in double the throughput and significantly lower energy consumption, demonstrating the value of understanding bit-level representation.
 
 Sometimes, concepts like bit representations can seem overly pedantic when taught in the classroom environment. However, understanding fundamentals like these can allow you to write robust code, understand cryptic errors, and optimize intelligently. In the rest of this series, we’ll go over even more systems topics that are crucial to growing as a programmer, including x86–64 assembly, caching, and multi-threading.
-
-Thank you for reading. Let me know any feedback or questions you have.

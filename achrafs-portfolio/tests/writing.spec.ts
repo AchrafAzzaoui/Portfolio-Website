@@ -11,6 +11,9 @@ test("lists the published article and keeps empty writing sections honest", asyn
   await page.goto("/writing");
   await expect(page.getByRole("heading", { name: "Writing", level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "All Topics" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "All Types" })).toBeVisible();
+  await expect(page.getByLabel("Sort")).toHaveValue("newest");
   await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Writing" })).toBeVisible();
   await expect(page.getByRole("article")).toHaveCount(1);
   await expect(page.getByText("Rendezvous hashing")).toHaveCount(0);
@@ -46,6 +49,14 @@ test("lists the published article and keeps empty writing sections honest", asyn
   await page.getByRole("link", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice" }).click();
   await expect(page).toHaveURL("/writing/bridging-the-gap-bits-bytes-and-everything-nice");
   await expect(page.getByRole("heading", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice", level: 1 })).toBeVisible();
+  const medium = page.getByRole("link", { name: "Medium" });
+  await expect(medium).toHaveAttribute("href", "https://medium.com/@aa270/bridging-the-gap-bits-bytes-and-everything-nice-38f089573ac8");
+  await expect(page.getByText("Thank you for reading")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Contents" })).toHaveCount(0);
+  const contents = page.getByRole("navigation", { name: "On this page" });
+  await expect(contents).toBeVisible();
+  await expect(contents.getByRole("link", { name: "How computers store numbers" })).toBeVisible();
+  await expect(contents.getByRole("link", { name: "Why this works for machine learning" })).toBeVisible();
   const bytes = page.getByRole("img", { name: /Eight bytes representing the JavaScript number 42/ });
   const layout = page.getByRole("img", { name: /IEEE 754 layout/ });
   const floats = page.getByRole("img", { name: /IEEE 754 encodings of 0.1 and 0.2/ });
