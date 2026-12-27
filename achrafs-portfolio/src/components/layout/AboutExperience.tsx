@@ -56,6 +56,8 @@ export default function AboutExperience() {
             <a
               href="https://www.linkedin.com/in/achraf-azzaoui/"
               className="inline-link"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               LinkedIn
             </a>{" "}

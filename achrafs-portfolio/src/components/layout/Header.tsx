@@ -73,6 +73,8 @@ export default function Header() {
             <a
               href="https://www.linkedin.com/in/achraf-azzaoui/"
               aria-label="LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
               className="grid size-target place-items-center text-fg hover:text-accent transition-colors"
             >
               <RxLinkedinLogo className="text-2xl" />
@@ -80,6 +82,8 @@ export default function Header() {
             <a
               href="https://github.com/AchrafAzzaoui"
               aria-label="GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
               className="grid size-target place-items-center text-fg hover:text-accent transition-colors"
             >
               <FaGithub className="text-xl" />
@@ -153,6 +157,8 @@ export default function Header() {
                 <a
                   href="https://github.com/AchrafAzzaoui"
                   aria-label="GitHub"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="grid size-target place-items-center text-2xl hover:text-accent"
                 >
                   <FaGithub />
@@ -160,6 +166,8 @@ export default function Header() {
                 <a
                   href="https://www.linkedin.com/in/achraf-azzaoui/"
                   aria-label="LinkedIn"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="grid size-target place-items-center text-2xl hover:text-accent"
                 >
                   <RxLinkedinLogo />
