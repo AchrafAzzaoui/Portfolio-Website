@@ -80,6 +80,7 @@ test("shows all five Work projects, EMS first, without a project dialog", async 
   await expect(ems.getByRole("img")).toHaveAttribute("src", "/rice-ems-calendar.png");
   await ems.getByRole("link").click();
   await expect(page).toHaveURL("/work/rice-ems-scheduling-optimizer");
+  await expect(page.getByRole("heading", { name: "Rice EMS Scheduling Optimizer", level: 1 })).toBeVisible();
   await expect(page.getByRole("main").getByRole("img")).toHaveAttribute("src", "/rice-ems-calendar.png");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.goto("/#projects");
