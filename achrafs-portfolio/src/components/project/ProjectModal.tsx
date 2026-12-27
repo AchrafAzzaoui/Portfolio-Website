@@ -52,7 +52,7 @@ export default function ProjectModal({
           exit={{ opacity: 0 }}
         >
           <FocusTrap>
-            <div className="flex items-center justify-center min-h-screen px-4 text-center">
+            <div className="flex min-h-screen items-center justify-center p-4 sm:p-6">
               <div
                 className="fixed inset-0 bg-overlay/60 backdrop-blur-sm"
                 onClick={onClose}
@@ -63,10 +63,10 @@ export default function ProjectModal({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="project-modal-title"
-                className="card-surface w-[90%] max-w-2xl rounded-card shadow-lg relative"
+                className="card-surface w-full max-w-2xl rounded-card shadow-lg relative"
               >
-                <div className="p-8 flex flex-col gap-6">
-                  <div className="flex justify-between items-start">
+                <div className="p-5 sm:p-8 flex flex-col gap-6">
+                  <div className="flex justify-between items-start gap-2">
                     <h3
                       id="project-modal-title"
                       className="text-3xl font-display text-fg font-semibold"
@@ -77,7 +77,7 @@ export default function ProjectModal({
                       type="button"
                       aria-label="Close"
                       onClick={onClose}
-                      className="text-fg-secondary hover:text-fg transition-colors"
+                      className="grid size-target shrink-0 place-items-center text-fg-secondary hover:text-fg transition-colors"
                     >
                       <IoClose className="text-2xl" />
                     </button>
@@ -97,13 +97,13 @@ export default function ProjectModal({
                     ))}
                   </div>
 
-                  <div className="flex mt-auto">
+                  <div className="flex flex-wrap gap-x-5 gap-y-1 mt-auto">
                     {githubLink && (
                       <a
                         href={githubLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex basis-1/2 items-center gap-4 text-accent-soft hover:text-accent-faint transition-colors text-lg font-display font-extralight"
+                        className="inline-link inline-flex min-h-target items-center gap-2"
                       >
                         <FaGithub className="text-xl" />
                         <span>View Code</span>
@@ -114,7 +114,7 @@ export default function ProjectModal({
                         href={demoLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex basis-1/2 justify-center items-center gap-4 text-accent-soft hover:text-accent-faint transition-colors text-lg font-display font-extralight"
+                        className="inline-link inline-flex min-h-target items-center gap-2"
                       >
                         <CiGlobe className="text-xl" />
                         <span>Live Demo</span>

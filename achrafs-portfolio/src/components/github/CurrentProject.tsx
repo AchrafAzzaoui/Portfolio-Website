@@ -35,7 +35,7 @@ export default function CurrentProject({ repositories }: CurrentProjectProps) {
           {repo.url && (
             <a
               href={repo.url}
-              className="text-accent group flex items-center hover:text-accent-soft transition-colors duration-200"
+              className="inline-link group flex items-center"
             >
               View Project
               <FiArrowUpRight className="inline-block ml-2 text-xl transform transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

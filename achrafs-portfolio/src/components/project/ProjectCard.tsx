@@ -42,14 +42,13 @@ export default function ProjectCard({
   const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <>
-      <div className="w-full card-surface aspect-[5/6] flex flex-col space-between rounded-card shadow-lg pb-4">
+      <div className="w-full card-surface flex flex-col rounded-card pb-4">
         <div className="aspect-video  relative overflow-hidden rounded-t-card">
           <img
             src={getImageUrl(image)}
             alt={title}
             className="object-cover w-full h-full"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-overlay to-transparent" />
         </div>
         <div className="px-6 py-3 flex-1 flex flex-col justify-between gap-4">
           <h3 className="text-3xl font-display text-fg font-semibold mt-4 mb-6">
@@ -58,7 +57,7 @@ export default function ProjectCard({
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 text-accent-soft hover:text-accent-faint transition-colors"
+            className="inline-link flex min-h-target w-fit items-center gap-2"
           >
             See more <FiArrowRight className="text-lg" />
           </button>
@@ -73,13 +72,13 @@ export default function ProjectCard({
               </SkillTag>
             ))}
           </div>
-          <div className="flex">
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
             {githubLink && (
               <a
                 href={githubLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex basis-1/2 ml-2 items-center gap-4 text-accent-soft hover:text-accent-faint transition-colors text-lg font-display font-extralight"
+                className="inline-link inline-flex min-h-target items-center gap-2"
               >
                 <FaGithub className="text-xl" />
                 <span>View Code</span>
@@ -90,7 +89,7 @@ export default function ProjectCard({
                 href={demoLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex basis-1/2 justify-center items-center gap-4 text-accent-soft hover:text-accent-faint transition-colors text-lg font-display font-extralight"
+                className="inline-link inline-flex min-h-target items-center gap-2"
               >
                 <CiGlobe className="text-xl" />
                 <span>Live Demo</span>

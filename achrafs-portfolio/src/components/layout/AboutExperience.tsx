@@ -3,15 +3,15 @@ import ExperienceSection from "../experience/ExperienceSection";
 export default function AboutExperience() {
   return (
     <section
-      className="flex flex-col items-center  gap-20 md:gap-36 mt-4 md:mt-36 pt-6 md:pt-12"
+      className="flex flex-col items-center gap-section mt-section"
       id="about"
     >
-      <div className="max-w-5xl mx-auto w-full">
-        <h2 className="text-4xl font-semibold text-fg mb-12 text-center">
+      <div className="max-w-measure mx-auto w-full text-prose">
+        <h2 className="text-section font-semibold mb-8 text-center">
           About Me
         </h2>
 
-        <div className="space-y-8 text-fg text-lg leading-relaxed">
+        <div className="space-y-6">
           {/* Introduction */}
           <p>
             Hi there! Thanks for checking out my portfolio. I'm a senior at
@@ -48,14 +48,16 @@ export default function AboutExperience() {
             If you think I'd be a good fit for your team, want to collaborate on a project, or just want to chat, feel free to reach out to me at{" "}
             <a
               href="mailto:aa270@rice.edu"
-              className="underline hover:text-accent-soft transition-colors"
+              className="inline-link"
             >
               aa270@rice.edu
             </a>{" "}
             or connect with me on{" "}
             <a
               href="https://www.linkedin.com/in/achraf-azzaoui/"
-              className="underline hover:text-accent-soft transition-colors"
+              className="inline-link"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               LinkedIn
             </a>{" "}

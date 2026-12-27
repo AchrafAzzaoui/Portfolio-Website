@@ -11,8 +11,8 @@ interface SkillTagProps {
 
 export default function SkillTag({
   children,
-  bgColor = "bg-skill-frontend",
-  textColor = "text-page",
+  bgColor = "bg-skill-frontend/20",
+  textColor = "text-skill-frontend",
   fontSize = "text-sm",
   fontWeight = "font-medium",
   padding = "px-2 py-1",

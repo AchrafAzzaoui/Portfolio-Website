@@ -1,12 +1,13 @@
 import ExperienceItem from "./ExperienceItem";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { experiences } from "../../data/experiences";
 import { useState } from "react";
 
 const ITEMS_PER_PAGE = 2;
 
 export default function ExperienceSection() {
+  const offset = useReducedMotion() ? 0 : 20;
   const [currentPage, setCurrentPage] = useState(0);
   const totalPages = Math.ceil(experiences.length / ITEMS_PER_PAGE);
 
@@ -27,13 +28,13 @@ export default function ExperienceSection() {
       <AnimatePresence mode="wait">
         <motion.div
           key={currentPage}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: offset }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
+          exit={{ opacity: 0, y: -offset }}
           transition={{ duration: 0.3 }}
           className="space-y-8"
         >
-          <h2 className="text-5xl font-semibold text-fg font-sans text-center mb-12">
+          <h2 className="text-section font-semibold text-center mb-8">
             Experience
           </h2>
           <div className="w-full flex flex-col md:flex-row gap-4 md:gap-6">
@@ -43,25 +44,30 @@ export default function ExperienceSection() {
           </div>
         </motion.div>
       </AnimatePresence>
-      <div className="flex justify-center items-center space-x-8">
+      <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-4">
         <button
           onClick={prevPage}
           className="pager-btn"
           aria-label="Previous page"
         >
-          <ChevronLeft className="w-6 h-6 text-fg-muted" />
+          <ChevronLeft className="w-6 h-6 text-fg-secondary" />
         </button>
 
-        <div className="flex space-x-2">
+        <div className="flex flex-wrap justify-center">
           {Array.from({ length: totalPages }).map((_, idx) => (
             <button
               key={idx}
               onClick={() => setCurrentPage(idx)}
-              className={`w-3 h-3 rounded-full transition-colors ${
-                currentPage === idx ? "bg-accent" : "bg-fg-muted"
-              }`}
+              className="grid size-target place-items-center rounded"
               aria-label={`Go to page ${idx + 1}`}
-            />
+              aria-current={currentPage === idx ? "page" : undefined}
+            >
+              <span
+                className={`size-3 rounded-full border transition-colors ${
+                  currentPage === idx ? "border-accent bg-accent" : "border-control"
+                }`}
+              />
+            </button>
           ))}
         </div>
 
@@ -70,7 +76,7 @@ export default function ExperienceSection() {
           className="pager-btn"
           aria-label="Next page"
         >
-          <ChevronRight className="w-6 h-6 text-fg-muted" />
+          <ChevronRight className="w-6 h-6 text-fg-secondary" />
         </button>
       </div>
     </div>

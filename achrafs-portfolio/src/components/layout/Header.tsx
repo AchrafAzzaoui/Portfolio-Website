@@ -1,25 +1,24 @@
 // Header.tsx
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { RxLinkedinLogo } from "react-icons/rx";
 import { FaGithub } from "react-icons/fa";
 import { HiMenu, HiX } from "react-icons/hi";
-import { motion, AnimatePresence } from "framer-motion";
-import { createPortal } from "react-dom";
-
-const menuVariants = {
-  hidden: { x: "-100%" },
-  visible: { x: 0 },
-  exit: { x: "-100%" },
-};
+import { motion } from "framer-motion";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const menuRef = useRef<HTMLDialogElement>(null);
+
+  const openMenu = () => {
+    menuRef.current?.showModal();
+    setIsMenuOpen(true);
+  };
+  const closeMenu = () => menuRef.current?.close();
 
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 768) {
-        setIsMenuOpen(false);
+        closeMenu();
       }
     };
     window.addEventListener("resize", handleResize);
@@ -27,180 +26,157 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!isMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previousOverflow;
     };
   }, [isMenuOpen]);
 
   return (
     <>
-      <header
-        className={`sticky top-0 left-0 right-0 z-40 shadow-header border-b transition-all duration-300 border-line/10 px-2 xl:px-10 py-5 ${
-          isScrolled ? "bg-page" : "bg-transparent"
-        }`}
-      >
-        <nav className="flex">
-          <div className="basis-3/16 flex-auto flex justify-start pl-4 md:pl-0 md:justify-center items-center font-display font-bold text-fg">
-            <a href="#home">
-              <h2 className="text-brand md:text-2xl transition-colors duration-300 hover:text-accent-soft">
-                Achraf Azzaoui
-              </h2>
+      <header className="sticky top-0 z-40 border-b border-line bg-page">
+        <nav className="flex items-center justify-between max-w-site mx-auto px-gutter py-3 gap-x-4">
+          <div className="font-display font-bold text-fg">
+            <a href="#home" className="inline-flex min-h-target items-center text-brand transition-colors hover:text-accent">
+              Achraf Azzaoui
             </a>
           </div>
-          <div className="hidden md:flex basis-7/16 flex-auto flex justify-evenly items-center">
+          <div className="hidden md:flex flex-wrap justify-center items-center gap-x-4 lg:gap-x-8">
             <a
               href="#about"
-              className="font-sans font-medium text-fg text-lg transition-colors duration-300 hover:text-accent-soft"
+              className="inline-flex min-h-target items-center font-medium text-fg transition-colors hover:text-accent"
             >
               About
             </a>
             <a
               href="#experience"
-              className="font-sans font-medium text-fg text-lg transition-colors duration-300 hover:text-accent-soft"
+              className="inline-flex min-h-target items-center font-medium text-fg transition-colors hover:text-accent"
             >
               Experience
             </a>
             <a
               href="#skills"
-              className="font-sans font-medium text-fg text-lg transition-colors duration-300 hover:text-accent-soft"
+              className="inline-flex min-h-target items-center font-medium text-fg transition-colors hover:text-accent"
             >
               Skills
             </a>
             <a
               href="#projects"
-              className="font-sans font-medium text-fg text-lg transition-colors duration-300 hover:text-accent-soft"
+              className="inline-flex min-h-target items-center font-medium text-fg transition-colors hover:text-accent"
             >
               Projects
             </a>
           </div>
-          <div className="hidden md:flex basis-6/16 flex-auto justify-evenly items-center">
+          <div className="hidden md:flex items-center gap-x-2">
             <a
               href="https://www.linkedin.com/in/achraf-azzaoui/"
               aria-label="LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grid size-target place-items-center text-fg hover:text-accent transition-colors"
             >
-              <RxLinkedinLogo className="text-3xl rounded-sm text-fg hover:text-accent-soft transition-colors" />
+              <RxLinkedinLogo className="text-2xl" />
             </a>
-            <a href="https://github.com/AchrafAzzaoui" aria-label="GitHub">
-              <FaGithub className="text-3xl rounded-full text-fg hover:text-accent-soft transition-colors" />
+            <a
+              href="https://github.com/AchrafAzzaoui"
+              aria-label="GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grid size-target place-items-center text-fg hover:text-accent transition-colors"
+            >
+              <FaGithub className="text-xl" />
             </a>
             <a
               href="#contact"
-              className="group relative z-10 inline-block overflow-hidden rounded-[0.275rem] border-2 [border-color:rgb(var(--color-accent))] bg-transparent px-7 py-2 font-display font-semibold text-fg before:absolute before:inset-0 before:z-0 before:content-[''] before:-translate-x-full before:bg-gradient-to-r before:from-accent-strong before:to-accent-deep before:transition-transform before:duration-300 before:ease-out hover:before:translate-x-0"
+              className="inline-flex min-h-target items-center rounded-md border border-control px-4 font-semibold text-accent transition-colors hover:bg-accent-wash"
             >
-              <span className="relative z-10 text-lg">Contact</span>
+              Contact
             </a>
           </div>
-          <div className="md:hidden basis-3/16 flex-auto flex justify-end px-8 items-center">
+          <div className="md:hidden">
             <button
               type="button"
+              aria-controls="mobile-menu"
               aria-expanded={isMenuOpen}
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-4xl text-fg relative z-50"
+              aria-haspopup="dialog"
+              aria-label="Open menu"
+              onClick={openMenu}
+              className="grid size-target place-items-center text-3xl text-fg"
             >
-              {isMenuOpen ? <HiX /> : <HiMenu />}
+              <HiMenu />
             </button>
           </div>
         </nav>
       </header>
 
-      {createPortal(
-        <AnimatePresence>
-          {isMenuOpen && (
-            <>
-              <motion.div
-                className="fixed inset-0 bg-page z-40"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setIsMenuOpen(false)}
-              />
-
-              <motion.div
-                className="fixed top-0 left-0 w-3/4 sm:w-1/2 h-full bg-page text-fg z-50 flex flex-col"
-                variants={menuVariants}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
-                <div className="flex flex-col px-6 py-20">
-                  <div className="flex flex-col space-y-6">
-                    <a
-                      href="#about"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="text-xl font-medium text-fg hover:text-accent-soft transition-colors"
-                    >
-                      About
-                    </a>
-                    <a
-                      href="#experience"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="text-xl font-medium text-fg hover:text-accent-soft transition-colors"
-                    >
-                      Experience
-                    </a>
-                    <a
-                      href="#skills"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="text-xl font-medium text-fg hover:text-accent-soft transition-colors"
-                    >
-                      Skills
-                    </a>
-                    <a
-                      href="#projects"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="text-xl font-medium text-fg hover:text-accent-soft transition-colors"
-                    >
-                      Projects
-                    </a>
-                  </div>
-
-                  <div className="mt-auto py-40">
-                    <div className="flex justify-center gap-6 mb-8">
-                      <a
-                        href="https://github.com/AchrafAzzaoui"
-                        aria-label="GitHub"
-                        className="text-fg hover:text-accent-soft transition-colors"
-                      >
-                        <FaGithub className="text-3xl" />
-                      </a>
-                      <a
-                        href="https://www.linkedin.com/in/achraf-azzaoui/"
-                        aria-label="LinkedIn"
-                        className="text-fg hover:text-accent-soft transition-colors"
-                      >
-                        <RxLinkedinLogo className="text-3xl" />
-                      </a>
-                    </div>
-                    <a
-                      href="#contact"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="block w-full py-3 bg-accent-strong hover:bg-accent-deep transition-colors rounded text-fg font-medium text-center"
-                    >
-                      Contact
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>,
-        document.body
-      )}
+      <dialog
+        id="mobile-menu"
+        ref={menuRef}
+        aria-label="Mobile menu"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 text-fg backdrop:bg-overlay/60"
+        onClose={() => setIsMenuOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu();
+        }}
+      >
+        {isMenuOpen && (
+          <motion.div
+            className="h-full w-3/4 overflow-y-auto bg-page px-6 py-4 sm:w-1/2"
+            initial={{ x: "-100%" }}
+            animate={{ x: 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+          >
+            <button
+              type="button"
+              aria-label="Close menu"
+              className="mb-6 grid size-target place-items-center text-3xl hover:text-accent"
+              onClick={closeMenu}
+              autoFocus
+            >
+              <HiX />
+            </button>
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+              <a href="#about" onClick={closeMenu} className="inline-flex min-h-target items-center text-xl font-medium hover:text-accent">
+                About
+              </a>
+              <a href="#experience" onClick={closeMenu} className="inline-flex min-h-target items-center text-xl font-medium hover:text-accent">
+                Experience
+              </a>
+              <a href="#skills" onClick={closeMenu} className="inline-flex min-h-target items-center text-xl font-medium hover:text-accent">
+                Skills
+              </a>
+              <a href="#projects" onClick={closeMenu} className="inline-flex min-h-target items-center text-xl font-medium hover:text-accent">
+                Projects
+              </a>
+              <a href="#contact" onClick={closeMenu} className="mt-6 block rounded bg-accent py-3 text-center font-medium text-on-accent transition-colors hover:bg-accent-hover">
+                Contact
+              </a>
+              <div className="mt-3 flex justify-center gap-4">
+                <a
+                  href="https://github.com/AchrafAzzaoui"
+                  aria-label="GitHub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid size-target place-items-center text-2xl hover:text-accent"
+                >
+                  <FaGithub />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/achraf-azzaoui/"
+                  aria-label="LinkedIn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid size-target place-items-center text-2xl hover:text-accent"
+                >
+                  <RxLinkedinLogo />
+                </a>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </dialog>
     </>
   );
 }

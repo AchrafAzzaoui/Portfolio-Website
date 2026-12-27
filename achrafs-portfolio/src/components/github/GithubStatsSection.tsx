@@ -7,9 +7,9 @@ export default function GithubStatsSection() {
   const { data, loading, error } = useGithubProfileStats("githubProfileStats");
 
   return (
-    <section className="flex flex-col gap-12 mt-16 md:mt-36">
+    <section className="flex flex-col gap-12 mt-section">
       <div className="max-w-7xl mx-auto w-full">
-        <h2 className="text-5xl font-semibold text-fg mb-12 text-center">
+        <h2 className="text-section font-semibold mb-8 text-center">
           Github Activity
         </h2>
         {loading && (

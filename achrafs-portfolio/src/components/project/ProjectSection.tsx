@@ -13,12 +13,12 @@ export default function ProjectSection() {
 
   return (
     <section
-      className="flex flex-col items-center gap-12 mt-16 md:mt-36"
+      className="flex flex-col items-center gap-12 mt-section"
       id="projects"
     >
       <div className="max-w-7xl mx-auto w-full">
         <div className="flex flex-col gap-4 md:gap-6">
-          <h2 className="text-5xl font-semibold text-fg mb-6 md:mb-12 text-center">
+          <h2 className="text-section font-semibold mb-6 md:mb-12 text-center">
             Projects
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-auto w-full max-w-7xl items-stretch">
@@ -34,7 +34,7 @@ export default function ProjectSection() {
             <div className="flex justify-center">
               <button
                 onClick={() => setShowAll((prev) => !prev)}
-                className="text-accent-soft hover:text-accent-faint transition-colors font-medium py-2"
+                className="inline-link min-h-target font-medium"
               >
                 {showAll ? "Show less" : `Show all (${projects.length})`}
               </button>
