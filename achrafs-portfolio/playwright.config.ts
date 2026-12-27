@@ -11,8 +11,14 @@ export default defineConfig({
     channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL,
     reducedMotion: "reduce",
   },
-  webServer: {
-    command: `npm run preview -- --host 127.0.0.1 --port ${port} --strictPort`,
-    url: baseURL,
-  },
+  webServer: [
+    {
+      command: `npm run preview -- --host 127.0.0.1 --port ${port} --strictPort`,
+      url: baseURL,
+    },
+    {
+      command: "npm run dev -- --host 127.0.0.1 --port 48173 --strictPort --config tests/fixtures/vite.config.ts",
+      url: "http://127.0.0.1:48173",
+    },
+  ],
 });

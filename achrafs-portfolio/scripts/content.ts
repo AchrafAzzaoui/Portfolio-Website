@@ -4,6 +4,7 @@ import { parse } from "yaml";
 import { z } from "zod";
 import { projects } from "../src/data/projects.ts";
 import { collections, entryPath, type Collection, type PublishedContent } from "../src/content/model.ts";
+import { readingOutline } from "./outline.ts";
 
 const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -29,6 +30,7 @@ const common = {
   hero: z.strictObject({
     src: z.string().regex(/^\/(?:[\w-]+\/)*[\w.-]+\.(?:avif|gif|jpe?g|png|svg|webp)$/i),
     alt: text,
+    caption: text.optional(),
   }).optional(),
 };
 
@@ -66,7 +68,8 @@ export function parseEntry(collection: Collection, filename: string, raw: string
       throw new Error("Updated date must not precede the publication date.");
     }
     if (metadata.draft && metadata.featured) throw new Error("A draft cannot be featured.");
-    return { ...metadata, body };
+    const outline = metadata.draft || metadata.format === "overview" ? [] : readingOutline(body);
+    return { ...metadata, body, outline };
   } catch (error) {
     const details = error instanceof z.ZodError
       ? error.issues.map((issue) => `${issue.path.join(".") || "front matter"}: ${issue.message}`).join("; ")
@@ -107,10 +110,10 @@ export function assembleContent(
   return result;
 }
 
-export function loadContent(root: string) {
+export function loadContent(root: string, contentDir = "content") {
   const files: string[] = [];
   const entries = collections.flatMap((collection) => {
-    const dir = join(root, "content", collection);
+    const dir = join(root, contentDir, collection);
     return readdirSync(dir).sort().filter((filename) => filename !== "README.md" && /\.mdx?$/i.test(filename)).map((filename) => {
       const file = join(dir, filename);
       files.push(file);

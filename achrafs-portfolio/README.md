@@ -36,11 +36,18 @@ Dates are `YYYY-MM` or `YYYY-MM-DD`. Optional `updated` cannot be earlier than
 - Work uses `format: overview` or `format: case-study`, plus `role`, `stack`,
   and `outcome`. Optional `links` are `{label, href}` pairs.
 - Writing uses `format: article`, `format: essay`, or `format: note`.
-- Optional `hero` is `{src, alt}`.
+- Optional `hero` is `{src, alt, caption?}`. `src` is a root-relative image path.
 - `draft` and `featured` default to `false`. Drafts are not published.
 - Optional `related` uses values like `work/signlingo`.
 
 The build fails if a file is invalid.
+
+Work and Writing share a detail layout. Contents appears at 400 words of prose
+and two `##` headings. It also lists `###` subheadings, but never appears on
+project overviews.
+
+Use fenced code blocks and `[^label]` footnotes. For a figure caption, put
+`![Alt text](/example.png "Caption")` in its own paragraph.
 
 To change the typeface, update the font import and `--font-site` in
 [`src/styles/tokens.css`](src/styles/tokens.css).
