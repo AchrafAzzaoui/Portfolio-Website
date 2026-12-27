@@ -5,23 +5,23 @@ import { Category } from "../../data/skills";
 import { FiArrowRight } from "react-icons/fi";
 import { FaGithub } from "react-icons/fa";
 import { CiGlobe } from "react-icons/ci";
-import { useState } from "react";
+import { Link } from "react-router";
+import { entryPath } from "../../content/model";
 import { getImageUrl } from "../../utils/getImageUrl";
-import ProjectModal from "./ProjectModal";
 
 interface ProjectCardProps {
+  slug: string;
   image: string;
   title: string;
-  description: string;
   projectSkills: Skill[];
   githubLink?: string;
   demoLink?: string;
 }
 
 export default function ProjectCard({
+  slug,
   image,
   title,
-  description,
   projectSkills,
   githubLink,
   demoLink,
@@ -39,9 +39,7 @@ export default function ProjectCard({
       }
     });
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
   return (
-    <>
       <div className="w-full card-surface flex flex-col rounded-card pb-4">
         <div className="aspect-video  relative overflow-hidden rounded-t-card">
           <img
@@ -52,15 +50,10 @@ export default function ProjectCard({
         </div>
         <div className="px-6 py-3 flex-1 flex flex-col justify-between gap-4">
           <h3 className="text-3xl font-display text-fg font-semibold mt-4 mb-6">
-            {title}
+            <Link to={entryPath("work", slug)} className="inline-link">
+              {title} <FiArrowRight aria-hidden="true" className="inline text-lg" />
+            </Link>
           </h3>
-
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className="inline-link flex min-h-target w-fit items-center gap-2"
-          >
-            See more <FiArrowRight className="text-lg" />
-          </button>
           <div className="flex flex-wrap gap-2">
             {Array.from(relevantSkills).map((skill) => (
               <SkillTag
@@ -98,15 +91,5 @@ export default function ProjectCard({
           </div>
         </div>
       </div>
-      <ProjectModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title={title}
-        description={description}
-        projectSkills={projectSkills}
-        githubLink={githubLink}
-        demoLink={demoLink}
-      />
-    </>
   );
 }

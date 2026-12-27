@@ -1,11 +1,10 @@
-import { useState } from "react";
+import { Link } from "react-router";
 import { projects } from "../../data/projects";
 import ProjectCard from "./ProjectCard";
 
 const HIGHLIGHT_COUNT = 3;
 
-export default function ProjectSection() {
-  const [showAll, setShowAll] = useState(false);
+export default function ProjectSection({ showAll = false }: { showAll?: boolean }) {
   const visibleProjects = showAll
     ? projects
     : projects.slice(0, HIGHLIGHT_COUNT);
@@ -30,14 +29,11 @@ export default function ProjectSection() {
               />
             ))}
           </div>
-          {hiddenCount > 0 && (
+          {!showAll && hiddenCount > 0 && (
             <div className="flex justify-center">
-              <button
-                onClick={() => setShowAll((prev) => !prev)}
-                className="inline-link min-h-target font-medium"
-              >
-                {showAll ? "Show less" : `Show all (${projects.length})`}
-              </button>
+              <Link to="/work" className="inline-link inline-flex min-h-target items-center font-medium">
+                View all projects
+              </Link>
             </div>
           )}
         </div>

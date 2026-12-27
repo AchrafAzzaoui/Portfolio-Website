@@ -1,7 +1,8 @@
-import { Skill } from "./skills";
+import type { Skill } from "./skills";
 
 export interface Project {
   id: number;
+  slug: string;
   image: string;
   title: string;
   description: string;
@@ -13,6 +14,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 1,
+    slug: "rice-ems-scheduling-optimizer",
     image: "REMS.png", // You'll need to add the actual image
     title: "Rice EMS Scheduling Optimizer",
     description:
@@ -30,6 +32,7 @@ export const projects: Project[] = [
   },
   {
     id: 2,
+    slug: "signlingo",
     image: "SignLingo.png", // You'll need to add the actual image
     title: "SignLingo: Real-Time ASL Gloss Translator and Feedback System",
     description:
@@ -43,6 +46,7 @@ export const projects: Project[] = [
   },
   {
     id: 3,
+    slug: "protege",
     image: "hackrice_2024_picture.png",
     title: "Protege: AI-Powered Learning Platform",
     description:
@@ -59,6 +63,7 @@ export const projects: Project[] = [
   },
   {
     id: 4,
+    slug: "mlb-game-predictor",
     image: "datathon_2024_picture.png",
     title: "ELO-Based MLB Game Predictor",
     description:
@@ -75,6 +80,7 @@ export const projects: Project[] = [
   },
   {
     id: 5,
+    slug: "portfolio-website",
     image: "portfolio_website_picture.png",
     title: "Personal Portfolio Website",
     description:
