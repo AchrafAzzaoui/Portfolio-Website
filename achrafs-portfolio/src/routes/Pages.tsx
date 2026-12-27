@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import AboutExperience from "../components/layout/AboutExperience";
 import ExperienceList from "../components/experience/ExperienceList";
 import SkillsSection from "../components/skill/SkillsSection";
 import { archiveWork } from "../content";
@@ -9,14 +8,57 @@ const titleClass = "text-hero font-display font-semibold";
 
 export function About() {
   return (
-    <>
-      <div className="mx-auto max-w-measure pt-10">
-        <h1 className={titleClass}>About</h1>
-        <Link to="/resume" className="inline-link mt-3 inline-flex min-h-target items-center">View résumé</Link>
+    <div className="mx-auto max-w-measure pt-10">
+      <h1 className={titleClass}>About</h1>
+      <div className="mt-6 space-y-4 text-prose">
+        <p>
+          I am a senior at Rice University studying Computer Science. I work on backend
+          engineering, systems, and applied AI.
+        </p>
+        <p>
+          I was previously a software engineer intern at AWS and LinkedIn. I am looking
+          for 2027 new-grad software engineering roles.
+        </p>
+        <Link to="/resume" className="inline-link inline-flex min-h-target items-center">View résumé</Link>
       </div>
-      <AboutExperience showAllExperience />
+
+      <section id="experience" className="mt-section">
+        <h2 className="text-section font-semibold">Experience</h2>
+        <div className="mt-6">
+          <ExperienceList />
+        </div>
+      </section>
+
       <SkillsSection />
-    </>
+
+      <section id="interests" className="mt-section">
+        <h2 className="text-section font-semibold">Interests</h2>
+        <div className="mt-4 space-y-4 text-prose">
+          <p>
+            I like problems that need a whiteboard and first-principles reasoning, from
+            computer systems to applied AI.
+          </p>
+          <p>
+            Outside of work I read and follow soccer. A book I recommend is Michael
+            Sandel’s The Tyranny of Merit.
+          </p>
+          <p>
+            Reach me at{" "}
+            <a className="inline-link" href="mailto:aa270@rice.edu">aa270@rice.edu</a>
+            {" "}or on{" "}
+            <a
+              className="inline-link"
+              href="https://www.linkedin.com/in/achraf-azzaoui/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }
 

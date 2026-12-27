@@ -13,9 +13,9 @@ export const experiences: Experience[] = [
   {
     id: 1,
     title: "Software Engineer Intern",
-    company: "Amazon",
+    company: "AWS",
     period: "September 2026 - December 2026",
-    description: "Incoming Fall SWE Intern at Amazon. Working on the Flex Labor Planning and Forecasting Team within the Last Mile Delivery Organization.",
+    description: "Software engineer intern on the Flex Labor Planning and Forecasting team in Last Mile Delivery.",
     skills: new Map([]),
   },
   {
