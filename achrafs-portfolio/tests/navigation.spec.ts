@@ -29,18 +29,24 @@ test("serves clean URLs, per-page metadata, and true 404 responses", async ({ re
   expect((await request.get("/profile.png")).headers()["content-type"]).toContain("image/png");
   const writing = await request.get("/writing");
   expect(writing.status()).toBe(200);
-  expect(await writing.text()).toContain('<meta name="robots" content="noindex, follow">');
+  expect(await writing.text()).not.toContain('<meta name="robots" content="noindex, follow">');
   expect(await writing.text()).toContain("Writing");
   expect((await request.get("/writing/articles"))?.status()).toBe(200);
   expect((await request.get("/writing/essays"))?.status()).toBe(200);
   expect((await request.get("/writing/notes"))?.status()).toBe(200);
+  const article = await request.get("/writing/bridging-the-gap-bits-bytes-and-everything-nice");
+  expect(article.status()).toBe(200);
+  expect(await article.text()).toContain("<title>Bridging the Gap: Bits, Bytes, and Everything Nice | Achraf Azzaoui</title>");
   expect((await request.get("/library"))?.status()).toBe(200);
   expect((await request.get("/library/future-reading"))?.status()).toBe(200);
   const sitemap = await request.get("/sitemap.xml");
   const xml = await sitemap.text();
   expect(xml).toContain("<loc>https://achrafazzaoui.vercel.app/work/signlingo</loc>");
-  expect(xml).not.toContain("/writing</loc>");
-  expect(xml).not.toContain("/writing/articles</loc>");
+  expect(xml).toContain("/writing</loc>");
+  expect(xml).toContain("/writing/articles</loc>");
+  expect(xml).toContain("/writing/bridging-the-gap-bits-bytes-and-everything-nice</loc>");
+  expect(xml).not.toContain("/writing/essays</loc>");
+  expect(xml).not.toContain("/writing/notes</loc>");
 });
 
 test("loads each migrated project directly, including refresh and metadata", async ({ page }) => {

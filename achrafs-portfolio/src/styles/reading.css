@@ -24,13 +24,7 @@
   }
 
   .reading-toc {
-    top: var(--reading-toc-top);
-    @apply sticky z-20 mt-4 self-start rounded-lg border border-control bg-page;
-  }
-
-  .reading-toc-panel {
-    @apply absolute inset-x-0 top-full mt-1.5 overflow-y-auto overscroll-contain rounded-lg border border-line bg-page p-1.5 shadow-lg;
-    max-height: min(50dvh, 23rem);
+    @apply mt-4 self-start rounded-lg border border-control bg-page p-2;
   }
 
   .reading-page--outlined .reading-content [id] {
@@ -59,7 +53,7 @@
       top: var(--layout-anchor-offset);
       grid-column: 1;
       grid-row: 2;
-      @apply mt-9 max-w-48 justify-self-end;
+      @apply sticky z-20 mt-9 max-w-48 justify-self-end;
     }
   }
 

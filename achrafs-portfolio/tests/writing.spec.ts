@@ -6,15 +6,19 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://**/*", (route) => route.abort());
 });
 
-test("keeps the published writing archive empty and honest in the nav", async ({ page }) => {
+test("lists the published article and keeps empty writing sections honest", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/writing");
   await expect(page.getByRole("heading", { name: "Writing", level: 1 })).toBeVisible();
-  await expect(page.getByText("No writing has been published yet.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "All Topics" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "All Types" })).toBeVisible();
+  await expect(page.getByLabel("Sort")).toHaveValue("newest");
   await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Writing" })).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(0);
+  await expect(page.getByRole("article")).toHaveCount(1);
   await expect(page.getByText("Rendezvous hashing")).toHaveCount(0);
   await expect(page.getByText("On consistent hashing")).toHaveCount(0);
+  await expect(page.getByText("No writing has been published yet.")).toHaveCount(0);
 
   await page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Writing" }).click();
   const menu = page.getByRole("menu", { name: "Writing" });
@@ -41,7 +45,28 @@ test("keeps the published writing archive empty and honest in the nav", async ({
 
   await page.goto("/writing/articles");
   await expect(page.getByRole("heading", { name: "Articles", level: 1 })).toBeVisible();
-  await expect(page.getByText("No articles have been published yet.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice" })).toBeVisible();
+  await page.getByRole("link", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice" }).click();
+  await expect(page).toHaveURL("/writing/bridging-the-gap-bits-bytes-and-everything-nice");
+  await expect(page.getByRole("heading", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice", level: 1 })).toBeVisible();
+  const medium = page.getByRole("link", { name: "Medium" });
+  await expect(medium).toHaveAttribute("href", "https://medium.com/@aa270/bridging-the-gap-bits-bytes-and-everything-nice-38f089573ac8");
+  await expect(page.getByText("Thank you for reading")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Contents" })).toHaveCount(0);
+  const contents = page.getByRole("navigation", { name: "On this page" });
+  await expect(contents).toBeVisible();
+  await expect(contents.getByRole("link", { name: "How computers store numbers" })).toBeVisible();
+  await expect(contents.getByRole("link", { name: "Why this works for machine learning" })).toBeVisible();
+  const bytes = page.getByRole("img", { name: /Eight bytes representing the JavaScript number 42/ });
+  const layout = page.getByRole("img", { name: /IEEE 754 layout/ });
+  const floats = page.getByRole("img", { name: /IEEE 754 encodings of 0.1 and 0.2/ });
+  await bytes.scrollIntoViewIfNeeded();
+  await expect(bytes).toBeVisible();
+  await layout.scrollIntoViewIfNeeded();
+  await expect(layout).toBeVisible();
+  await floats.scrollIntoViewIfNeeded();
+  await expect(floats).toBeVisible();
+  await expect(page.locator("pre").filter({ hasText: "let x = 42;" })).toBeVisible();
   await page.goto("/writing/essays");
   await expect(page.getByRole("heading", { name: "Essays", level: 1 })).toBeVisible();
   await expect(page.getByText("No essays have been published yet.")).toBeVisible();
@@ -74,7 +99,8 @@ test("keeps the published writing archive empty and honest in the nav", async ({
   await expect(page.getByRole("heading", { name: "Backend engineering, systems, and applied AI." })).toBeVisible();
   await expect(page.getByText("Previous SWE intern at AWS and LinkedIn.", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Writing", level: 2 })).toBeVisible();
-  await expect(page.getByText("No writing has been published yet.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice" })).toBeVisible();
+  await expect(page.getByText("No writing has been published yet.")).toHaveCount(0);
 });
 
 test("lists fixture writing in the garden layout and opens a detail page", async ({ page, request }) => {
@@ -87,6 +113,7 @@ test("lists fixture writing in the garden layout and opens a detail page", async
   await expect(page.getByRole("heading", { name: "Articles", level: 1 })).toBeVisible();
   await expect(page.getByRole("article").getByRole("heading")).toHaveText([
     "A field guide to the reading layout",
+    "Bridging the Gap: Bits, Bytes, and Everything Nice",
     "Fixture article with a cover",
   ]);
   await page.goto(`${fixtureOrigin}/writing/notes`);
