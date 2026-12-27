@@ -44,8 +44,19 @@ export interface PublishedContent {
   writing: WritingEntry[];
 }
 
+export const writingSectionSlugs = ["articles", "essays", "notes"] as const;
+export type WritingSectionSlug = (typeof writingSectionSlugs)[number];
+
 export function entryPath(collection: Collection, slug: string) {
   return `/${collection}/${slug}`;
+}
+
+export function writingSectionPath(format: WritingEntry["format"]) {
+  return `/writing/${format}s`;
+}
+
+export function isWritingSectionSlug(slug: string): slug is WritingSectionSlug {
+  return (writingSectionSlugs as readonly string[]).includes(slug);
 }
 
 export function formatContentDate(value: string) {

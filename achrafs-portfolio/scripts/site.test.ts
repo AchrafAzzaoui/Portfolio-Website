@@ -55,8 +55,12 @@ Unpublished content marker PT4017.`);
     assert.match(emsHtml, /property="og:image" content="https:\/\/achrafazzaoui\.vercel\.app\/rice-ems-calendar\.png"/);
     assert.equal(readdirSync(join(dist, "work")).length, 5);
     assert.doesNotMatch(readdirSync(join(dist, "assets")).join("\n"), /REMS/);
-    assert.deepEqual(readdirSync(join(dist, "writing")), ["published-example.html"]);
+    assert.deepEqual(readdirSync(join(dist, "writing")).sort(), [
+      "articles.html", "essays.html", "notes.html", "published-example.html",
+    ]);
     assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/published-example<\/loc>/);
+    assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/notes<\/loc>/);
+    assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/articles<\/loc>/);
     assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /unpublished-example/);
 
     const scripts = readdirSync(join(dist, "assets")).filter((file) => file.endsWith(".js"))

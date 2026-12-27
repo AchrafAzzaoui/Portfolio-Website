@@ -32,6 +32,16 @@ export const defaultArchiveQuery: WritingArchiveQuery = {
 
 const formatSet = new Set<string>(writingFormats);
 
+export const writingSections = [
+  { slug: "articles", format: "article", title: "Articles", empty: "No articles have been published yet." },
+  { slug: "essays", format: "essay", title: "Essays", empty: "No essays have been published yet." },
+  { slug: "notes", format: "note", title: "Notes", empty: "No notes have been published yet." },
+] as const;
+
+export function writingSectionBySlug(slug: string) {
+  return writingSections.find((section) => section.slug === slug);
+}
+
 export function displayWritingLabel(value: string) {
   if (value === "ai") return "AI";
   if (value === "all") return "All";

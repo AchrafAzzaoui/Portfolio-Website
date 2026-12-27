@@ -4,6 +4,7 @@ import ProjectSection from "../components/project/ProjectSection";
 import SkillsSection from "../components/skill/SkillsSection";
 import GithubStatsSection from "../components/github/GithubStatsSection";
 import ContactForm from "../components/contact/ContactSection";
+import WritingPreview from "../components/writing/WritingPreview";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <AboutExperience />
       <SkillsSection />
       <ProjectSection />
+      <WritingPreview />
       <GithubStatsSection />
       <ContactForm />
     </>

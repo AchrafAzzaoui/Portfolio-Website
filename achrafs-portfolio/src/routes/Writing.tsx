@@ -2,7 +2,7 @@ import { ArrowUpRight, LayoutGrid, List } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router";
 import FormatMenu from "../components/writing/FormatMenu";
 import { writingEntries } from "../content";
-import { entryPath, formatContentDate, type WritingEntry } from "../content/model";
+import { entryPath, formatContentDate, type WritingEntry, type WritingSectionSlug } from "../content/model";
 import {
   archiveSearchParams,
   displayWritingLabel,
@@ -10,6 +10,7 @@ import {
   formatsInUse,
   parseArchiveSearch,
   subjectsInUse,
+  writingSectionBySlug,
   type WritingArchiveQuery,
   type WritingView,
 } from "../writing/archive";
@@ -99,25 +100,35 @@ function ViewToggle({ view, onChange }: { view: WritingView; onChange: (view: Wr
   );
 }
 
-export default function Writing() {
-  const { search } = useLocation();
+export default function Writing({ section }: { section?: WritingSectionSlug }) {
+  const { pathname, search } = useLocation();
   const navigate = useNavigate();
-  const query = parseArchiveSearch(new URLSearchParams(search));
-  const subjects = subjectsInUse(writingEntries);
+  const currentSection = section ? writingSectionBySlug(section) : undefined;
+  const sectionEntries = currentSection
+    ? writingEntries.filter((entry) => entry.format === currentSection.format)
+    : writingEntries;
+  const parsed = parseArchiveSearch(new URLSearchParams(search));
+  const query = { ...parsed, format: currentSection?.format ?? parsed.format };
+  const subjects = subjectsInUse(sectionEntries);
   const formats = formatsInUse(writingEntries);
-  const visible = filterAndSortWriting(writingEntries, query);
-  const hasWriting = writingEntries.length > 0;
+  const visible = filterAndSortWriting(sectionEntries, query);
+  const hasWriting = sectionEntries.length > 0;
+  const emptyMessage = currentSection?.empty ?? "No writing has been published yet.";
 
   function update(next: Partial<WritingArchiveQuery>) {
     const current = parseArchiveSearch(new URLSearchParams(window.location.search));
-    const nextSearch = archiveSearchParams({ ...current, ...next }).toString();
-    navigate({ pathname: "/writing", search: nextSearch ? `?${nextSearch}` : "" }, { replace: true });
+    const nextQuery = { ...current, ...next, format: currentSection?.format ?? next.format ?? current.format };
+    const nextSearch = archiveSearchParams({
+      ...nextQuery,
+      format: currentSection ? "all" : nextQuery.format,
+    }).toString();
+    navigate({ pathname, search: nextSearch ? `?${nextSearch}` : "" }, { replace: true });
   }
 
   return (
     <div className="mx-auto max-w-[68rem]">
       <header className="pb-7 pt-10 md:pb-10 md:pt-16">
-        <h1 className="text-hero font-semibold">Writing</h1>
+        <h1 className="text-hero font-semibold">{currentSection?.title ?? "Writing"}</h1>
         <p className="mt-3 max-w-[40ch] text-prose text-fg-secondary">
           Things I am learning and thinking about.
         </p>
@@ -139,7 +150,9 @@ export default function Writing() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <FormatMenu value={query.format} formats={formats} onChange={(format) => update({ format })} />
+            {!currentSection && (
+              <FormatMenu value={query.format} formats={formats} onChange={(format) => update({ format })} />
+            )}
             <label className="inline-flex min-h-target items-center gap-2 text-sm">
               <span className="text-fg-secondary">Sort</span>
               <select
@@ -157,7 +170,7 @@ export default function Writing() {
       )}
 
       {!hasWriting ? (
-        <p className="pt-8 text-prose text-fg-secondary">No writing has been published yet.</p>
+        <p className="pt-8 text-prose text-fg-secondary">{emptyMessage}</p>
       ) : visible.length === 0 ? (
         <p className="pt-8 text-prose text-fg-secondary">No writing matches these filters.</p>
       ) : query.view === "grid" ? (

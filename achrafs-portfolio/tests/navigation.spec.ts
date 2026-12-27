@@ -31,10 +31,14 @@ test("serves clean URLs, per-page metadata, and true 404 responses", async ({ re
   expect(writing.status()).toBe(200);
   expect(await writing.text()).toContain('<meta name="robots" content="noindex, follow">');
   expect(await writing.text()).toContain("Writing");
+  expect((await request.get("/writing/articles"))?.status()).toBe(200);
+  expect((await request.get("/writing/essays"))?.status()).toBe(200);
+  expect((await request.get("/writing/notes"))?.status()).toBe(200);
   const sitemap = await request.get("/sitemap.xml");
   const xml = await sitemap.text();
   expect(xml).toContain("<loc>https://achrafazzaoui.vercel.app/work/signlingo</loc>");
   expect(xml).not.toContain("/writing</loc>");
+  expect(xml).not.toContain("/writing/articles</loc>");
 });
 
 test("loads each migrated project directly, including refresh and metadata", async ({ page }) => {
@@ -176,7 +180,7 @@ test("provides a keyboard skip link and a résumé reachable from home", async (
   await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeHidden();
 });
 
-test("offers keyboard-friendly mobile navigation and hides unreleased Writing", async ({ page }) => {
+test("offers keyboard-friendly mobile navigation and Writing section links", async ({ page }) => {
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 760 });
     await page.goto("/");
@@ -185,7 +189,11 @@ test("offers keyboard-friendly mobile navigation and hides unreleased Writing", 
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Mobile menu" });
     await expect(dialog.getByRole("button", { name: "Close menu" })).toBeFocused();
-    await expect(dialog.getByRole("link", { name: "Writing" })).toHaveCount(0);
+    await expect(dialog.getByRole("link", { name: "All writing" })).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Articles" })).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Essays" })).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Notes" })).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "About" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();

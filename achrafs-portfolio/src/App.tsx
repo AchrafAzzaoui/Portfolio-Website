@@ -20,6 +20,9 @@ const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import("./routes/Detail")).WorkDetail }),
       },
       { path: "writing", caseSensitive: true, element: <Writing /> },
+      { path: "writing/articles", caseSensitive: true, element: <Writing section="articles" /> },
+      { path: "writing/essays", caseSensitive: true, element: <Writing section="essays" /> },
+      { path: "writing/notes", caseSensitive: true, element: <Writing section="notes" /> },
       {
         path: "writing/:slug",
         caseSensitive: true,
