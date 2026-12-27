@@ -104,6 +104,14 @@ test("does not outline the whole page after a nav click", async ({ page }) => {
   await expect(page.getByRole("main")).toBeFocused();
   const outline = await page.getByRole("main").evaluate((element) => getComputedStyle(element).outlineStyle);
   expect(outline).toBe("none");
+  const workLink = page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Work" });
+  await page.keyboard.press("Tab");
+  while (!(await workLink.evaluate((element) => element === document.activeElement))) {
+    await page.keyboard.press("Tab");
+  }
+  await expect(workLink).toBeFocused();
+  const controlOutline = await workLink.evaluate((element) => getComputedStyle(element).outlineStyle);
+  expect(controlOutline).not.toBe("none");
 });
 
 test("provides a keyboard skip link and a résumé reachable from home", async ({ page }) => {
