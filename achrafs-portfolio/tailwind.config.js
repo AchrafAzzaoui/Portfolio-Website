@@ -24,6 +24,7 @@ export default {
           wash: rgb("--color-accent-wash"),
         },
         "on-accent": rgb("--color-on-accent"),
+        "library-hover": rgb("--color-library-hover"),
         focus: rgb("--color-focus"),
         danger: rgb("--color-danger"),
         skill: {

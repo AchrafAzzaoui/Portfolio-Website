@@ -83,7 +83,7 @@ export default function ContactForm() {
 
   return (
     <section
-      className="flex flex-col items-center gap-12 mt-section"
+      className="mt-section flex flex-col items-center gap-12"
       id="contact"
     >
       <div className="max-w-3xl mx-auto w-full">

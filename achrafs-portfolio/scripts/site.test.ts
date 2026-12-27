@@ -61,6 +61,7 @@ Unpublished content marker PT4017.`);
     assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/published-example<\/loc>/);
     assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/notes<\/loc>/);
     assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/library<\/loc>/);
+    assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/library\/future-reading<\/loc>/);
     assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/articles<\/loc>/);
     assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /unpublished-example/);
 

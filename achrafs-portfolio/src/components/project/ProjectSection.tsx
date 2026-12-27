@@ -20,7 +20,7 @@ export default function ProjectSection() {
               View all projects
             </Link>
           </div>
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-stretch gap-10 md:grid-cols-2 lg:grid-cols-3">
             {highlights.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}

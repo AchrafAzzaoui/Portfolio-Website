@@ -8,7 +8,7 @@ const titleClass = "text-hero font-display font-semibold";
 
 export function About() {
   return (
-    <div className="mx-auto max-w-measure pt-10">
+    <div className="mx-auto max-w-measure pt-12">
       <h1 className={titleClass}>About</h1>
       <div className="mt-6 space-y-4 text-prose">
         <p>
@@ -65,7 +65,7 @@ export function About() {
 
 export function Resume() {
   return (
-    <div className="mx-auto max-w-measure space-y-8 pt-10 print:pt-0">
+    <div className="mx-auto max-w-measure space-y-10 pt-12 print:pt-0">
       <div className="space-y-2">
         <p>Résumé</p>
         <h1 className={`${titleClass} print:text-3xl`}>Achraf Azzaoui</h1>
@@ -94,7 +94,7 @@ export function Resume() {
 
 export function NotFound() {
   return (
-    <div className="mx-auto max-w-measure space-y-4 pt-10">
+    <div className="mx-auto max-w-measure space-y-5 pt-12">
       <p className="text-fg-secondary">404</p>
       <h1 className={titleClass}>Page not found</h1>
       <p className="text-prose">This page does not exist.</p>

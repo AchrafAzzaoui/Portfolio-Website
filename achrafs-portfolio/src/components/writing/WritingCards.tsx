@@ -11,7 +11,7 @@ export function WritingPieceCard({ entry, level = 3 }: { entry: WritingEntry; le
       <Link
         to={entryPath("writing", entry.slug)}
         aria-labelledby={titleId}
-        className="group flex h-full flex-col rounded-lg border border-line bg-surface p-4 transition-colors hover:border-control"
+        className="group flex h-full flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-control"
       >
         {entry.hero && (
           <img
@@ -43,7 +43,7 @@ export function WritingNoteItem({ entry, level = 3 }: { entry: WritingEntry; lev
       <Link
         to={entryPath("writing", entry.slug)}
         aria-labelledby={titleId}
-        className="group flex items-start gap-3 border-b border-line py-3"
+        className="group flex items-start gap-3 border-b border-line py-4"
       >
         <NotebookPen aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent" />
         <span className="min-w-0">
@@ -70,7 +70,7 @@ export function WritingSectionHeading({
 }) {
   const Heading = level === 3 ? "h3" : "h2";
   return (
-    <header className="mb-4">
+    <header className="mb-5">
       <Heading className="text-lg font-semibold">
         {to ? (
           <Link to={to} className="inline-flex items-center gap-1 hover:text-accent">

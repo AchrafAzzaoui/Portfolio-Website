@@ -14,23 +14,23 @@ export const writingSubjects = [
 export type WritingFormat = (typeof writingFormats)[number];
 export type WritingView = "list" | "grid";
 export type WritingSort = "newest" | "oldest";
-export type WritingFormatFilter = "all" | WritingFormat;
 
 export interface WritingArchiveQuery {
-  subject: string;
-  format: WritingFormatFilter;
+  subjects: string[];
+  formats: WritingFormat[];
   view: WritingView;
   sort: WritingSort;
 }
 
 export const defaultArchiveQuery: WritingArchiveQuery = {
-  subject: "all",
-  format: "all",
+  subjects: [],
+  formats: [],
   view: "list",
   sort: "newest",
 };
 
 const formatSet = new Set<string>(writingFormats);
+const subjectPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const writingSections = [
   {
@@ -84,7 +84,7 @@ export const writingMenu = [
   {
     to: "/library",
     title: "Library",
-    description: "Books I have read and recommend.",
+    description: "Books that have left a significant impression on me, and that I would recommend.",
     icon: "book",
   },
 ] as const;
@@ -99,14 +99,55 @@ export function displayWritingLabel(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1).replace(/-/g, " ");
 }
 
+export function displayWritingType(format: WritingFormat) {
+  if (format === "article") return "Articles";
+  if (format === "essay") return "Essays";
+  return "Notes";
+}
+
+export function filterTriggerLabel(
+  selected: string[],
+  emptyLabel: string,
+  pluralNoun: string,
+  labelFor: (value: string) => string,
+) {
+  if (selected.length === 0) return emptyLabel;
+  if (selected.length === 1) return labelFor(selected[0]);
+  if (selected.length === 2) return `${labelFor(selected[0])} +1`;
+  return `${selected.length} ${pluralNoun}`;
+}
+
+function parseFacetList(params: URLSearchParams, key: string, valid: (value: string) => boolean) {
+  const seen = new Set<string>();
+  const values: string[] = [];
+  for (const raw of params.getAll(key)) {
+    for (const part of raw.split(",")) {
+      const value = part.trim();
+      if (!value || value === "all" || !valid(value) || seen.has(value)) continue;
+      seen.add(value);
+      values.push(value);
+    }
+  }
+  return values;
+}
+
+function orderedSubjects(subjects: string[]) {
+  const present = new Set(subjects);
+  const ordered = writingSubjects.filter((subject) => present.has(subject));
+  const extras = subjects.filter((subject) => !writingSubjects.includes(subject as typeof writingSubjects[number])).sort();
+  return [...ordered, ...extras];
+}
+
+function orderedFormats(formats: string[]) {
+  return writingFormats.filter((format) => formats.includes(format));
+}
+
 export function parseArchiveSearch(params: URLSearchParams): WritingArchiveQuery {
-  const subject = params.get("subject")?.trim() || "all";
-  const format = params.get("format") ?? "all";
   const view = params.get("view") ?? "list";
   const sort = params.get("sort") ?? "newest";
   return {
-    subject: subject === "all" || /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(subject) ? subject : "all",
-    format: formatSet.has(format) ? format as WritingFormat : "all",
+    subjects: orderedSubjects(parseFacetList(params, "subject", (value) => subjectPattern.test(value))),
+    formats: orderedFormats(parseFacetList(params, "format", (value) => formatSet.has(value))),
     view: view === "grid" ? "grid" : "list",
     sort: sort === "oldest" ? "oldest" : "newest",
   };
@@ -114,8 +155,8 @@ export function parseArchiveSearch(params: URLSearchParams): WritingArchiveQuery
 
 export function archiveSearchParams(query: WritingArchiveQuery) {
   const params = new URLSearchParams();
-  if (query.subject !== "all") params.set("subject", query.subject);
-  if (query.format !== "all") params.set("format", query.format);
+  if (query.subjects.length > 0) params.set("subject", orderedSubjects(query.subjects).join(","));
+  if (query.formats.length > 0) params.set("format", orderedFormats(query.formats).join(","));
   if (query.view !== "list") params.set("view", query.view);
   if (query.sort !== "newest") params.set("sort", query.sort);
   return params;
@@ -132,12 +173,37 @@ export function formatsInUse(entries: WritingEntry[]) {
   return writingFormats.filter((format) => entries.some((entry) => entry.format === format));
 }
 
+function matchesSubjects(entry: WritingEntry, subjects: string[]) {
+  return subjects.length === 0 || subjects.some((subject) => entry.tags.includes(subject));
+}
+
+function matchesFormats(entry: WritingEntry, formats: WritingFormat[]) {
+  return formats.length === 0 || formats.includes(entry.format);
+}
+
+export function topicCounts(entries: WritingEntry[], formats: WritingFormat[]) {
+  const counts = new Map<string, number>();
+  for (const entry of entries) {
+    if (!matchesFormats(entry, formats)) continue;
+    for (const tag of entry.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  return counts;
+}
+
+export function typeCounts(entries: WritingEntry[], subjects: string[]) {
+  const counts = new Map<WritingFormat, number>();
+  for (const format of writingFormats) counts.set(format, 0);
+  for (const entry of entries) {
+    if (!matchesSubjects(entry, subjects)) continue;
+    counts.set(entry.format, (counts.get(entry.format) ?? 0) + 1);
+  }
+  return counts;
+}
+
 export function filterAndSortWriting(entries: WritingEntry[], query: WritingArchiveQuery) {
-  const filtered = entries.filter((entry) => {
-    if (query.subject !== "all" && !entry.tags.includes(query.subject)) return false;
-    if (query.format !== "all" && entry.format !== query.format) return false;
-    return true;
-  });
+  const filtered = entries.filter((entry) => (
+    matchesSubjects(entry, query.subjects) && matchesFormats(entry, query.formats)
+  ));
   return filtered.sort((a, b) => {
     const byDate = a.published.localeCompare(b.published) || a.slug.localeCompare(b.slug);
     return query.sort === "oldest" ? byDate : -byDate || a.slug.localeCompare(b.slug);

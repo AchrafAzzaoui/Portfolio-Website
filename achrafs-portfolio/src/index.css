@@ -64,10 +64,6 @@
     @apply text-accent underline decoration-1 underline-offset-4 hover:text-accent-hover hover:decoration-2;
   }
 
-  .writing-pill {
-    @apply inline-flex min-h-target items-center rounded-full border border-transparent px-3 text-sm font-medium text-fg-secondary hover:bg-accent-wash hover:text-fg focus-visible:bg-accent-wash focus-visible:text-fg aria-pressed:bg-accent aria-pressed:text-on-accent;
-  }
-
   .form-input {
     @apply w-full rounded-lg border border-control bg-surface text-fg
            placeholder-fg-secondary focus:border-focus transition-colors;

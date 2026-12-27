@@ -1,9 +1,9 @@
 @layer components {
   .reading-page {
     --reading-width: calc(var(--layout-measure) * 1.125);
-    /* The global header is one target, two 0.75rem paddings and a border. */
-    --reading-toc-top: calc(var(--layout-target) + 1.5rem + 1px);
-    @apply mx-auto max-w-[90rem] pt-8 sm:pt-12;
+    /* The global header is one target, two 1rem paddings and a border. */
+    --reading-toc-top: calc(var(--layout-target) + 2rem + 1px);
+    @apply mx-auto max-w-[90rem] pt-10 sm:pt-14;
     overflow-wrap: anywhere;
   }
 
@@ -16,11 +16,11 @@
   }
 
   .reading-header {
-    @apply border-b border-line pb-6 sm:pb-8;
+    @apply border-b border-line pb-7 sm:pb-9;
   }
 
   .reading-content {
-    @apply mt-7 min-w-0 space-y-8 sm:mt-9;
+    @apply mt-8 min-w-0 space-y-8 sm:mt-10;
   }
 
   .reading-toc {

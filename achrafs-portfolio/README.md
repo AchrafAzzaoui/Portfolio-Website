@@ -20,8 +20,9 @@ each route, plus `sitemap.xml` and `404.html`. Do not add a catch-all rewrite
 to `index.html`.
 
 `/resume` is a printable web résumé. Writing is in the nav, with a menu for the
-full collection, articles, essays, notes, and the library. Empty writing pages
-say that nothing is published yet. Home highlights EMS first. About has the full
+full collection, articles, essays, notes, and the library. The writing gallery
+filters topics and types with multi-select menus. Empty writing pages say that
+nothing is published yet. Home highlights EMS first. About has the full
 timeline, condensed skills, and interests. Old homepage fragments such as
 `/#about` still work.
 
@@ -41,7 +42,7 @@ Dates are `YYYY-MM` or `YYYY-MM-DD`. Optional `updated` cannot be earlier than
 - Writing uses `format: article`, `format: essay`, or `format: note`.
   Published pieces are listed newest first. A card cover appears only when
   `hero` is set. Do not use `articles`, `essays`, or `notes` as a writing slug.
-  Books live in `src/data/books.ts` and appear on `/library`.
+  Books live in `src/data/books.ts`. Read and recommended books appear on `/library`. Planned books go in `futureReadingBooks` and appear on `/library/future-reading`.
 - Optional `hero` is `{src, alt, caption?}`. `src` is a root-relative image path.
 - `draft` and `featured` default to `false`. Drafts are not published.
 - Optional `related` uses values like `work/signlingo`.
