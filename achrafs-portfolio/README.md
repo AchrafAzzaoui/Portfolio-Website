@@ -19,8 +19,8 @@ output to `dist`. `vercel.json` uses clean URLs. The build writes a page for
 each route, plus `sitemap.xml` and `404.html`. Do not add a catch-all rewrite
 to `index.html`.
 
-`/resume` is a printable web résumé. `/writing` is the archive for articles,
-essays, and notes. It stays out of the nav until something is published. Old
+`/resume` is a printable web résumé. `/writing` lists published articles,
+essays, and notes, and stays out of the nav until something is published. Old
 homepage fragments such as `/#about` still work.
 
 ## Markdown content
@@ -37,6 +37,8 @@ Dates are `YYYY-MM` or `YYYY-MM-DD`. Optional `updated` cannot be earlier than
   and `outcome`. Optional `links` are `{label, href}` pairs. Dates mark when
   projects first appeared on the portfolio. Work lists featured projects first.
 - Writing uses `format: article`, `format: essay`, or `format: note`.
+  Published pieces are listed newest first. A grid cover appears only when
+  `hero` is set.
 - Optional `hero` is `{src, alt, caption?}`. `src` is a root-relative image path.
 - `draft` and `featured` default to `false`. Drafts are not published.
 - Optional `related` uses values like `work/signlingo`.
