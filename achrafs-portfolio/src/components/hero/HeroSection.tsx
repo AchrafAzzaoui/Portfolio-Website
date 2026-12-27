@@ -5,7 +5,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="grid items-center gap-8 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)] md:py-14 md:gap-10"
+      className="grid items-center gap-10 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)] md:py-16 md:gap-12"
     >
       <div className="text-center md:text-left">
         <h1 className="text-hero font-display font-semibold">

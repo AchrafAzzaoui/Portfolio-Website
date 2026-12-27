@@ -100,13 +100,33 @@ test("lists fixture writing in the garden layout and opens a detail page", async
 test("filters by subject and preserves the choice across sort changes", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${fixtureOrigin}/writing`);
-  await page.getByRole("button", { name: "Society" }).click();
+  await page.getByRole("button", { name: "All Topics" }).click();
+  await page.getByRole("option", { name: /Society/ }).click();
   await expect(page).toHaveURL(`${fixtureOrigin}/writing?subject=society`);
   await expect(page.getByRole("article")).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "Fixture essay on measurement" })).toBeVisible();
 
-  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByRole("option", { name: /Systems/ }).click();
+  await expect(page).toHaveURL(/subject=systems%2Csociety|subject=systems,society/);
+  await expect(page.getByRole("heading", { name: "Fixture note on assignment" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Fixture essay on measurement" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Systems +1" })).toBeVisible();
+
+  await page.getByRole("option", { name: "All Topics" }).click();
   await expect(page).toHaveURL(`${fixtureOrigin}/writing`);
+  await page.keyboard.press("Escape");
+
+  await page.getByRole("button", { name: "All Types" }).click();
+  await page.getByRole("option", { name: /Essays/ }).click();
+  await expect(page).toHaveURL(`${fixtureOrigin}/writing?format=essay`);
+  await expect(page.getByRole("heading", { name: "Fixture essay on measurement" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Fixture note on assignment" })).toHaveCount(0);
+  await page.getByRole("option", { name: /Notes/ }).click();
+  await expect(page).toHaveURL(/format=essay%2Cnote|format=essay,note/);
+  await expect(page.getByRole("button", { name: "Essays +1" })).toBeVisible();
+  await page.getByRole("option", { name: "All Types" }).click();
+  await page.keyboard.press("Escape");
+
   await page.getByLabel("Sort").selectOption("oldest");
   await expect(page).toHaveURL(`${fixtureOrigin}/writing?sort=oldest`);
   await expect(page.getByRole("img", { name: "Portrait used by the writing archive fixture" })).toBeVisible();

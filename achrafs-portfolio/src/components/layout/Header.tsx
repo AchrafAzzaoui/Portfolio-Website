@@ -82,7 +82,7 @@ export default function Header() {
         >
           Skip to content
         </Link>
-        <div className="mx-auto flex max-w-site items-center justify-between gap-4 px-gutter py-3">
+        <div className="mx-auto flex max-w-site items-center justify-between gap-4 px-gutter py-4">
           <Link to="/" className="inline-flex min-h-target items-center font-display font-bold hover:text-accent">
             Achraf Azzaoui
           </Link>

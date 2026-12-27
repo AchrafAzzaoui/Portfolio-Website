@@ -30,7 +30,7 @@ export default function ProjectCard({ project }: { project: WorkEntry }) {
             <img src={hero.src} alt={hero.alt} className="object-cover w-full h-full" />
           </div>
         )}
-        <div className="px-6 py-3 flex-1 flex flex-col justify-between gap-4">
+        <div className="px-6 py-5 flex-1 flex flex-col justify-between gap-5">
           <h3 className="text-3xl font-display text-fg font-semibold mt-4 mb-6">
             <Link to={entryPath("work", slug)} className="inline-link">
               {title} <FiArrowRight aria-hidden="true" className="inline text-lg" />

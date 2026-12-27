@@ -10,8 +10,8 @@
   --leading-prose: 1.65;
   --tracking-title: -0.035em;
 
-  --layout-gutter: clamp(1rem, 5vw, 7rem);
-  --layout-section-gap: clamp(4rem, 10vw, 9rem);
+  --layout-gutter: clamp(1.25rem, 5.5vw, 7rem);
+  --layout-section-gap: clamp(4.5rem, 10vw, 9rem);
   --layout-measure: 68ch;
   --layout-target: 2.75rem;
   --layout-anchor-offset: 6rem;
