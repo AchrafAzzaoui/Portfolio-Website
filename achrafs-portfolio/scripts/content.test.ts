@@ -57,7 +57,7 @@ test("omits drafts, keeps featured metadata and sorts by publication date", () =
     writing("oldest", "featured: true", "2024-01"),
     writing("draft", "draft: true", "2024-04"),
     writing("newest", "", "2024-03"),
-  ], []);
+  ]);
   assert.deepEqual(published.writing.map(({ slug, featured }) => [slug, featured]), [
     ["newest", false], ["oldest", true],
   ]);
@@ -68,18 +68,18 @@ test("omits drafts, keeps featured metadata and sorts by publication date", () =
     "https://achrafazzaoui.vercel.app/writing/newest");
 });
 
-test("checks related content across collections and preserves existing project slugs", () => {
+test("checks related content across collections and generates one page per project slug", () => {
   assert.equal(
-    assembleContent([writing("article", "related: [work/existing, work/work-example]"), work("work-example")], ["existing"])
+    assembleContent([writing("article", "related: [work/work-example]"), work("work-example")])
       .writing.length,
     1,
   );
-  assert.throws(() => assembleContent([writing("orphan", "related: [work/missing]")], []), /work\/missing is not published/);
+  assert.throws(() => assembleContent([writing("orphan", "related: [work/missing]")]), /work\/missing is not published/);
   assert.throws(() => assembleContent([
     writing("article", "related: [work/draft-project]"), work("draft-project", "draft: true"),
-  ], []), /work\/draft-project is not published/);
-  assert.throws(() => assembleContent([writing("self", "related: [writing/self]")], []), /cannot link to itself/);
-  assert.throws(() => assembleContent([work("dupe"), work("dupe")], []), /Duplicate content route/);
+  ]), /work\/draft-project is not published/);
+  assert.throws(() => assembleContent([writing("self", "related: [writing/self]")]), /cannot link to itself/);
+  assert.throws(() => assembleContent([work("dupe"), work("dupe")]), /Duplicate content route/);
 
   const published = assembleContent([work("signlingo")]);
   const signlingoPages = getSitePages(published).filter((page) => page.path === "/work/signlingo");

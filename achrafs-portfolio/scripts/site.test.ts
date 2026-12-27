@@ -14,8 +14,8 @@ test("the production build emits public Markdown routes and never ships drafts",
   try {
     for (const dir of ["public", "src", "node_modules"]) symlinkSync(join(project, dir), join(fixture, dir), "dir");
     copyFileSync(join(project, "index.html"), join(fixture, "index.html"));
-    mkdirSync(join(fixture, "content", "work"), { recursive: true });
     mkdirSync(writing, { recursive: true });
+    symlinkSync(join(project, "content", "work"), join(fixture, "content", "work"), "dir");
     writeFileSync(join(writing, "published-example.md"), `---
 title: 'Public & "quoted"'
 description: 'An example with <markup>'
@@ -51,6 +51,10 @@ Unpublished content marker PT4017.`);
     assert.match(html, /content="An example with &lt;markup&gt;"/);
     assert.match(html, /property="og:type" content="article"/);
     assert.match(html, /property="og:image:alt" content="Author portrait"/);
+    const emsHtml = readFileSync(join(dist, "work/rice-ems-scheduling-optimizer.html"), "utf8");
+    assert.match(emsHtml, /property="og:image" content="https:\/\/achrafazzaoui\.vercel\.app\/rice-ems-calendar\.png"/);
+    assert.equal(readdirSync(join(dist, "work")).length, 5);
+    assert.doesNotMatch(readdirSync(join(dist, "assets")).join("\n"), /REMS/);
     assert.deepEqual(readdirSync(join(dist, "writing")), ["published-example.html"]);
     assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/published-example<\/loc>/);
     assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /unpublished-example/);

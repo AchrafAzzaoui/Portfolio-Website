@@ -2,7 +2,6 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import { projects } from "../src/data/projects.ts";
 import { collections, entryPath, type Collection, type PublishedContent } from "../src/content/model.ts";
 import { readingOutline } from "./outline.ts";
 
@@ -78,11 +77,7 @@ export function parseEntry(collection: Collection, filename: string, raw: string
   }
 }
 
-export function assembleContent(
-  entries: ReturnType<typeof parseEntry>[],
-  legacySlugs: string[] = projects.map((project) => project.slug),
-): PublishedContent {
-  const legacyPaths = new Set(legacySlugs.map((item) => entryPath("work", item)));
+export function assembleContent(entries: ReturnType<typeof parseEntry>[]): PublishedContent {
   const byPath = new Map<string, ReturnType<typeof parseEntry>>();
   for (const entry of entries) {
     const path = entryPath(entry.collection, entry.slug);
@@ -96,7 +91,7 @@ export function assembleContent(
     for (const related of entry.related) {
       const target = byPath.get(`/${related}`);
       if (`/${related}` === path) throw new Error(`${path}: an entry cannot link to itself as related.`);
-      if (target?.draft || (!target && !legacyPaths.has(`/${related}`))) {
+      if (!target || target.draft) {
         throw new Error(`${path}: related entry ${related} is not published.`);
       }
     }
@@ -110,9 +105,9 @@ export function assembleContent(
   return result;
 }
 
-export function loadContent(root: string, contentDir = "content") {
+export function loadContent(root: string, contentDirs = ["content"]) {
   const files: string[] = [];
-  const entries = collections.flatMap((collection) => {
+  const entries = contentDirs.flatMap((contentDir) => collections.flatMap((collection) => {
     const dir = join(root, contentDir, collection);
     return readdirSync(dir).sort().filter((filename) => filename !== "README.md" && /\.mdx?$/i.test(filename)).map((filename) => {
       const file = join(dir, filename);
@@ -123,6 +118,6 @@ export function loadContent(root: string, contentDir = "content") {
       }
       return entry;
     });
-  });
+  }));
   return { files, published: assembleContent(entries) };
 }

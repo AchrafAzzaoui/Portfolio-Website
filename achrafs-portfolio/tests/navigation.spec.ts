@@ -36,7 +36,7 @@ test("serves clean URLs, per-page metadata, and true 404 responses", async ({ re
   expect(xml).not.toContain("/writing</loc>");
 });
 
-test("loads each legacy project directly, including refresh and metadata", async ({ page }) => {
+test("loads each migrated project directly, including refresh and metadata", async ({ page }) => {
   for (const [slug, heading] of [
     ["rice-ems-scheduling-optimizer", /Rice EMS Scheduling Optimizer/],
     ["signlingo", /SignLingo/],
@@ -46,6 +46,8 @@ test("loads each legacy project directly, including refresh and metadata", async
   ] as const) {
     expect((await page.goto(`/work/${slug}`))?.status()).toBe(200);
     await expect(page.getByRole("heading", { name: heading, level: 1 })).toBeVisible();
+    await expect(page.getByText("Project overview", { exact: true })).toBeVisible();
+    await expect(page.getByRole("term").filter({ hasText: "Outcome" })).toBeVisible();
     const viewCode = page.getByRole("link", { name: "View code" });
     await expect(viewCode).toHaveAttribute("href", /^https:\/\/github\.com\//);
     await expect(viewCode).toHaveAttribute("target", "_blank");
@@ -55,6 +57,47 @@ test("loads each legacy project directly, including refresh and metadata", async
   }
   expect((await page.reload())?.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "Personal Portfolio Website" })).toBeVisible();
+});
+
+test("shows all five Work projects, EMS first, without a project dialog", async ({ page }) => {
+  await page.goto("/work");
+  const projects = page.getByRole("main").getByRole("article");
+  await expect(projects).toHaveCount(5);
+  expect(await projects.getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual([
+    "/work/rice-ems-scheduling-optimizer",
+    "/work/signlingo",
+    "/work/protege",
+    "/work/mlb-game-predictor",
+    "/work/portfolio-website",
+  ]);
+  for (const project of await projects.all()) {
+    const image = project.getByRole("img");
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  const ems = projects.first();
+  await expect(ems).toContainText("editable shift schedules");
+  await expect(ems.getByRole("img")).toHaveAttribute("src", "/rice-ems-calendar.png");
+  await ems.getByRole("link").click();
+  await expect(page).toHaveURL("/work/rice-ems-scheduling-optimizer");
+  await expect(page.getByRole("heading", { name: "Rice EMS Scheduling Optimizer", level: 1 })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("img")).toHaveAttribute("src", "/rice-ems-calendar.png");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.goto("/#projects");
+  await expect(page.locator("#projects h3 a").first()).toHaveAttribute("href", "/work/rice-ems-scheduling-optimizer");
+  await expect(page.locator("#projects img").first()).toHaveAttribute("src", "/rice-ems-calendar.png");
+});
+
+test("publishes the SignLingo source and paper, not a duplicate demo link", async ({ page }) => {
+  await page.goto("/work/signlingo");
+  const signLingoCode = page.getByRole("link", { name: "View code" });
+  await expect(signLingoCode).toHaveAttribute("href", "https://github.com/j00lee/SignLingo");
+  await expect(signLingoCode).toHaveAttribute("target", "_blank");
+  await expect(signLingoCode).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.getByRole("link", { name: "Read the paper" })).toHaveAttribute(
+    "href", "https://drive.google.com/file/d/1xayC42N9IPsycPkAotcoMTFNYmJJKARx/view?usp=sharing",
+  );
+  await expect(page.getByRole("link", { name: /demo/i })).toHaveCount(0);
 });
 
 test("restores scroll on back and resets scroll for a new page", async ({ page }) => {
