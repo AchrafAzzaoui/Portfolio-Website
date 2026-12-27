@@ -2,8 +2,9 @@ import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import SiteShell from "./components/layout/SiteShell";
 import Home from "./routes/Home";
-import { About, NotFound, Resume, Writing } from "./routes/Pages";
+import { About, NotFound, Resume } from "./routes/Pages";
 import Work from "./routes/Work";
+import Writing from "./routes/Writing";
 
 const router = createBrowserRouter([
   {

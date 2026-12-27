@@ -19,9 +19,9 @@ output to `dist`. `vercel.json` uses clean URLs. The build writes a page for
 each route, plus `sitemap.xml` and `404.html`. Do not add a catch-all rewrite
 to `index.html`.
 
-`/resume` is a printable web résumé. `/writing` is reachable, but it stays out
-of the nav until the archive is ready. Old homepage fragments such as
-`/#about` still work.
+`/resume` is a printable web résumé. `/writing` is the archive for articles,
+essays, and notes. It stays out of the nav until something is published. Old
+homepage fragments such as `/#about` still work.
 
 ## Markdown content
 

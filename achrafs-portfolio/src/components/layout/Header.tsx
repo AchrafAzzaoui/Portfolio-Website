@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router";
+import { writingEntries } from "../../content";
 
 const primaryLinks = [
   { to: "/work", label: "Work" },
+  ...(writingEntries.length ? [{ to: "/writing", label: "Writing" }] : []),
   { to: "/about", label: "About" },
   { to: "/resume", label: "Résumé" },
 ];

@@ -30,6 +30,7 @@ test("serves clean URLs, per-page metadata, and true 404 responses", async ({ re
   const writing = await request.get("/writing");
   expect(writing.status()).toBe(200);
   expect(await writing.text()).toContain('<meta name="robots" content="noindex, follow">');
+  expect(await writing.text()).toContain("Writing");
   const sitemap = await request.get("/sitemap.xml");
   const xml = await sitemap.text();
   expect(xml).toContain("<loc>https://achrafazzaoui.vercel.app/work/signlingo</loc>");

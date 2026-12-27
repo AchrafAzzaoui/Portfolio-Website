@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import AboutExperience from "../components/layout/AboutExperience";
 import ExperienceList from "../components/experience/ExperienceList";
 import SkillsSection from "../components/skill/SkillsSection";
-import { archiveWork, writingEntries } from "../content";
+import { archiveWork } from "../content";
 import { entryPath } from "../content/model";
 
 const titleClass = "text-hero font-display font-semibold";
@@ -17,19 +17,6 @@ export function About() {
       <AboutExperience showAllExperience />
       <SkillsSection />
     </>
-  );
-}
-
-export function Writing() {
-  return (
-    <div className="mx-auto max-w-measure space-y-4 pt-10">
-      <h1 className={titleClass}>Writing</h1>
-      {writingEntries.length ? (
-        <ul className="space-y-3">
-          {writingEntries.map((entry) => <li key={entry.slug}><Link className="inline-link" to={entryPath("writing", entry.slug)}>{entry.title}</Link></li>)}
-        </ul>
-      ) : <p className="text-prose">No writing has been published yet.</p>}
-    </div>
   );
 }
 
