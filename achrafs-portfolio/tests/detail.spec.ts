@@ -59,11 +59,15 @@ test("supports a sticky desktop outline, duplicate fragments, and browser histor
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   expect((await nav.boundingBox())!.x).toBeLessThan((await title.boundingBox())!.x);
   expect((await title.boundingBox())!.width).toBeLessThan(1440 * 0.6);
+  const articleBox = await title.boundingBox();
   await expect(nav.getByRole("link")).toHaveCount(4);
+  await nav.hover();
   await expect(nav.getByRole("link", { name: "Text and résumé" })).toBeVisible();
   const subsection = nav.getByRole("link", { name: "Text and résumé" });
   const section = nav.getByRole("link", { name: "What goes in the header?" }).first();
   expect((await subsection.boundingBox())!.x).toBeGreaterThan((await section.boundingBox())!.x);
+  expect((await title.boundingBox())!.x).toBeCloseTo(articleBox!.x, 0);
+  expect((await title.boundingBox())!.width).toBeCloseTo(articleBox!.width, 0);
 
   await page.evaluate(() => window.scrollTo(0, 620));
   await expect(nav).toBeInViewport();
@@ -71,6 +75,7 @@ test("supports a sticky desktop outline, duplicate fragments, and browser histor
   await page.evaluate(() => window.scrollBy(0, 150));
   await expect.poll(async () => (await nav.boundingBox())!.y).toBeCloseTo(stickyTop, 0);
   const savedScroll = await page.evaluate(() => window.scrollY);
+  await nav.hover();
   const secondHeading = nav.getByRole("link", { name: "What goes in the header?" }).last();
   await expect(secondHeading).toHaveAttribute("href", `${article}?ref=outline#section-what-goes-in-the-header-1`);
   await secondHeading.click();
@@ -93,11 +98,14 @@ for (const width of [320, 390, 768]) {
     await expect(codeHeading).toBeInViewport();
     await expect(nav).toBeVisible();
     await expect(page.getByRole("button", { name: "Contents" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Expand outline" })).toBeVisible();
+    await expect(nav.locator('a[aria-label="Code and evidence"]')).toHaveAttribute("aria-current", "location");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const code = page.getByRole("region", { name: "Code block" });
     expect(await code.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
 
-    await expect(nav.getByRole("link", { name: "Code and evidence" })).toHaveAttribute("aria-current", "location");
+    await page.getByRole("button", { name: "Expand outline" }).click();
+    await expect(nav.getByRole("link", { name: "Code and evidence" })).toBeVisible();
     const subsection = nav.getByRole("link", { name: "Text and résumé" });
     const section = nav.getByRole("link", { name: "What goes in the header?" }).first();
     expect((await subsection.boundingBox())!.x).toBeGreaterThan((await section.boundingBox())!.x);

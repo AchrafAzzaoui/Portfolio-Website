@@ -12,7 +12,7 @@ export default function ProjectSection() {
   const highlights = [...(ems ? [ems] : []), ...rest].slice(0, HIGHLIGHT_COUNT);
 
   return (
-    <section className="mx-auto mt-section w-full max-w-measure" id="projects">
+    <section className="mt-8 w-full max-w-[61.25rem] md:mt-[4.5rem]" id="projects">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="text-section font-semibold">Selected work</h2>
         <Link to="/work" className="inline-link inline-flex min-h-target items-center font-medium">
@@ -36,7 +36,7 @@ export default function ProjectSection() {
                   >
                     {title}
                   </h3>
-                  <p className="text-fg-secondary">{outcome}</p>
+                  <p className="max-w-[40rem] text-fg-secondary">{outcome}</p>
                   <time className="block text-sm text-fg-secondary" dateTime={published}>
                     {formatContentDate(published)}
                   </time>

@@ -21,7 +21,7 @@ to `index.html`.
 
 `/resume.pdf` is the résumé PDF, and `/resume` redirects there. Writing is in the
 nav, with a menu for the full collection, articles, essays, notes, and the
-library. The writing gallery filters topics and types with multi-select menus.
+library. The writing gallery shows topic filters and a list or grid layout.
 The first published article is Bridging the Gap: Bits, Bytes, and Everything
 Nice. Empty writing pages say that nothing is published yet. Home is a compact
 scan of intro, selected work, recent experience, writing, and contact. About has
@@ -53,7 +53,7 @@ Dates are `YYYY-MM` or `YYYY-MM-DD`. Optional `updated` cannot be earlier than
 
 The build fails if a file is invalid.
 
-Work and Writing share a detail layout. Contents appears at 400 words of prose
+Work and Writing share a detail layout. An outline appears at 400 words of prose
 and two `##` headings. It also lists `###` subheadings, but never appears on
 project overviews.
 

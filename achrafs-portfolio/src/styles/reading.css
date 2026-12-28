@@ -5,11 +5,11 @@
     --reading-toc-top: calc(var(--layout-target) + 2rem + 1px);
     @apply mx-auto max-w-[90rem] pt-10 sm:pt-14;
     overflow-wrap: anywhere;
+    overflow: visible;
   }
 
   .reading-header,
-  .reading-content,
-  .reading-toc {
+  .reading-content {
     width: 100%;
     max-width: var(--reading-width);
     @apply mx-auto;
@@ -24,7 +24,48 @@
   }
 
   .reading-toc {
-    @apply mt-4 self-start rounded-lg border border-control bg-page p-2;
+    @apply relative mt-4 self-start;
+    width: 100%;
+    max-width: var(--reading-width);
+    margin-inline: auto;
+  }
+
+  .reading-toc-toggle {
+    @apply inline-flex min-h-target items-center text-sm text-fg-secondary hover:text-fg;
+  }
+
+  .reading-toc-panel {
+    display: none;
+  }
+
+  .reading-toc.is-expanded .reading-toc-panel {
+    @apply mt-1 rounded-lg bg-surface px-2 py-2 shadow-md;
+    display: block;
+  }
+
+  .reading-toc-link {
+    @apply flex min-h-target items-center gap-3 rounded px-2 py-1 text-sm text-fg-secondary hover:bg-accent-wash hover:text-fg;
+  }
+
+  .reading-toc-subsections {
+    @apply pl-4;
+  }
+
+  .reading-toc-link--sub {
+    @apply pl-6;
+  }
+
+  .reading-toc-link.is-current,
+  .reading-toc-link[aria-current="location"] {
+    @apply font-semibold text-accent;
+  }
+
+  .reading-toc-stroke {
+    display: none;
+  }
+
+  .reading-toc-sizer {
+    display: none;
   }
 
   .reading-page--outlined .reading-content [id] {
@@ -53,7 +94,123 @@
       top: var(--layout-anchor-offset);
       grid-column: 1;
       grid-row: 2;
-      @apply sticky z-20 mt-9 max-w-48 justify-self-end;
+      width: 2.5rem;
+      max-width: none;
+      margin-inline: 0;
+      overflow: visible;
+      @apply sticky z-20 mt-9 justify-self-end;
+    }
+
+    .reading-toc-toggle {
+      @apply sr-only;
+    }
+
+    .reading-toc.is-expanded .reading-toc-toggle,
+    .reading-toc-toggle:focus-visible {
+      position: absolute;
+      top: 0.35rem;
+      right: 0.5rem;
+      z-index: 31;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: nowrap;
+    }
+
+    .reading-toc-panel,
+    .reading-toc.is-expanded .reading-toc-panel {
+      display: block;
+      margin-top: 0;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .reading-toc-link {
+      @apply min-h-0 justify-end gap-0 px-0 py-1.5 hover:bg-transparent;
+    }
+
+    .reading-toc-link--sub {
+      @apply pl-0;
+    }
+
+    .reading-toc-stroke {
+      display: block;
+      width: 1.15rem;
+      height: 1.5px;
+      border-radius: 999px;
+      background: rgb(var(--color-fg-secondary) / 0.7);
+    }
+
+    .reading-toc-stroke--sub {
+      width: 0.7rem;
+    }
+
+    .reading-toc-link.is-current .reading-toc-stroke,
+    .reading-toc-link[aria-current="location"] .reading-toc-stroke {
+      background: rgb(var(--color-accent));
+    }
+
+    .reading-toc-label {
+      @apply sr-only;
+    }
+
+    .reading-toc.is-expanded .reading-toc-sizer {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      visibility: hidden;
+    }
+
+    .reading-toc.is-expanded .reading-toc-sizer .reading-toc-stroke {
+      display: block;
+      margin-block: 0.7rem;
+    }
+
+    .reading-toc.is-expanded .reading-toc-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 30;
+      width: min(
+        16.5rem,
+        calc((100vw - 2 * var(--layout-gutter) - var(--reading-width)) / 2 + var(--layout-gutter) - 0.75rem)
+      );
+      min-width: 11.5rem;
+      max-width: calc(100vw - 1.25rem);
+      @apply rounded-lg bg-surface px-2 pb-2 pt-9 shadow-md;
+    }
+
+    .reading-toc.is-expanded .reading-toc-link {
+      @apply min-h-target justify-start gap-3 px-2 py-1 hover:bg-accent-wash;
+    }
+
+    .reading-toc-subsections {
+      padding-left: 0;
+    }
+
+    .reading-toc.is-expanded .reading-toc-subsections {
+      @apply pl-4;
+    }
+
+    .reading-toc.is-expanded .reading-toc-link--sub {
+      @apply pl-6;
+    }
+
+    .reading-toc.is-expanded .reading-toc-stroke {
+      display: none;
+    }
+
+    .reading-toc.is-expanded .reading-toc-label {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
     }
   }
 

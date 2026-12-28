@@ -11,9 +11,12 @@ test("lists the published article and keeps empty writing sections honest", asyn
   await page.goto("/writing");
   await expect(page.getByRole("heading", { name: "Writing", level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "All Topics" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "All Types" })).toBeVisible();
-  await expect(page.getByLabel("Sort")).toHaveValue("newest");
+  await expect(page.getByRole("group", { name: "Topics" }).getByRole("button", { name: "All" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Systems" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Engineering" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "All Topics" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "All Types" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "List view" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: "Writing" })).toBeVisible();
   await expect(page.getByRole("article")).toHaveCount(1);
   await expect(page.getByText("Rendezvous hashing")).toHaveCount(0);
@@ -43,6 +46,7 @@ test("lists the published article and keeps empty writing sections honest", asyn
   expect(tabletBox!.x).toBeGreaterThanOrEqual(0);
   expect(tabletBox!.x + tabletBox!.width).toBeLessThanOrEqual(768);
 
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/writing/articles");
   await expect(page.getByRole("heading", { name: "Articles", level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Bridging the Gap: Bits, Bytes, and Everything Nice" })).toBeVisible();
@@ -55,6 +59,7 @@ test("lists the published article and keeps empty writing sections honest", asyn
   await expect(page.getByRole("button", { name: "Contents" })).toHaveCount(0);
   const contents = page.getByRole("navigation", { name: "On this page" });
   await expect(contents).toBeVisible();
+  await contents.hover();
   await expect(contents.getByRole("link", { name: "How computers store numbers" })).toBeVisible();
   await expect(contents.getByRole("link", { name: "Why this works for machine learning" })).toBeVisible();
   const bytes = page.getByRole("img", { name: /Eight bytes representing the JavaScript number 42/ });
@@ -127,11 +132,18 @@ test("lists fixture writing in the garden layout and opens a detail page", async
   await expect(page.getByRole("heading", { name: "Fixture note on assignment" })).toBeVisible();
 
   await page.goto(`${fixtureOrigin}/writing`);
-  await expect(page.getByRole("heading", { name: "Essays", level: 2 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Articles", level: 2 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Notes", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Essays", level: 2 })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Articles", level: 2 })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Notes", level: 2 })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Fixture essay on measurement" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Fixture note on assignment" })).toBeVisible();
+  await expect(page.getByRole("article").getByRole("heading")).toHaveText([
+    "Fixture note on assignment",
+    "Fixture essay on measurement",
+    "A field guide to the reading layout",
+    "Bridging the Gap: Bits, Bytes, and Everything Nice",
+    "Fixture article with a cover",
+  ]);
   await page.getByRole("link", { name: "Fixture note on assignment" }).click();
   await expect(page).toHaveURL(`${fixtureOrigin}/writing/archive-note`);
   await expect(page.getByRole("heading", { name: "Fixture note on assignment", level: 1 })).toBeVisible();
@@ -139,38 +151,39 @@ test("lists fixture writing in the garden layout and opens a detail page", async
   await expect(page).toHaveURL(`${fixtureOrigin}/writing`);
 });
 
-test("filters by subject and preserves the choice across sort changes", async ({ page }) => {
+test("filters by subject and keeps the topic when the layout changes", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${fixtureOrigin}/writing`);
-  await page.getByRole("button", { name: "All Topics" }).click();
-  await page.getByRole("option", { name: /Society/ }).click();
+  await page.getByRole("button", { name: "Society" }).click();
   await expect(page).toHaveURL(`${fixtureOrigin}/writing?subject=society`);
   await expect(page.getByRole("article")).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "Fixture essay on measurement" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Society" })).toHaveAttribute("aria-pressed", "true");
 
-  await page.getByRole("option", { name: /Systems/ }).click();
+  await page.getByRole("button", { name: "Systems" }).click();
   await expect(page).toHaveURL(/subject=systems%2Csociety|subject=systems,society/);
   await expect(page.getByRole("heading", { name: "Fixture note on assignment" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Fixture essay on measurement" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Systems +1" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Systems" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Society" })).toHaveAttribute("aria-pressed", "true");
 
-  await page.getByRole("option", { name: "All Topics" }).click();
-  await expect(page).toHaveURL(`${fixtureOrigin}/writing`);
-  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Grid view" }).click();
+  await expect(page).toHaveURL(/view=grid/);
+  await expect(page).toHaveURL(/subject=systems/);
+  await expect(page).toHaveURL(/subject=society|society/);
+  await expect(page.getByRole("button", { name: "Systems" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { name: "Fixture essay on measurement" })).toBeVisible();
 
-  await page.getByRole("button", { name: "All Types" }).click();
-  await page.getByRole("option", { name: /Essays/ }).click();
-  await expect(page).toHaveURL(`${fixtureOrigin}/writing?format=essay`);
+  await page.getByRole("button", { name: "All" }).click();
+  await expect(page).toHaveURL(`${fixtureOrigin}/writing?view=grid`);
+  await expect(page.getByRole("button", { name: "Grid view" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto(`${fixtureOrigin}/writing?format=essay`);
   await expect(page.getByRole("heading", { name: "Fixture essay on measurement" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Fixture note on assignment" })).toHaveCount(0);
-  await page.getByRole("option", { name: /Notes/ }).click();
-  await expect(page).toHaveURL(/format=essay%2Cnote|format=essay,note/);
-  await expect(page.getByRole("button", { name: "Essays +1" })).toBeVisible();
-  await page.getByRole("option", { name: "All Types" }).click();
-  await page.keyboard.press("Escape");
 
-  await page.getByLabel("Sort").selectOption("oldest");
-  await expect(page).toHaveURL(`${fixtureOrigin}/writing?sort=oldest`);
+  await page.goto(`${fixtureOrigin}/writing?sort=oldest&view=grid`);
+  await expect(page.getByRole("article").getByRole("heading").first()).toHaveText("Fixture article with a cover");
   await expect(page.getByRole("img", { name: "Portrait used by the writing archive fixture" })).toBeVisible();
 });
 
