@@ -6,17 +6,16 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="grid items-center gap-10 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)] md:py-16 md:gap-12"
+      className="grid items-center gap-10 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)] md:gap-12 md:pt-16 md:pb-0"
     >
       <div className="text-center md:text-left">
         <h1 className="text-hero font-display font-semibold">
           Backend engineering, systems, and applied AI.
         </h1>
-        <p className="mt-6 text-prose text-fg-secondary">
-          I am a senior at Rice University studying Computer Science. I work on backend
-          engineering, systems, and applied AI. I worked at AWS in Fall 2026 and at
-          LinkedIn in Summer 2026 as a software engineering intern. I am looking for
-          2027 new-grad software engineering roles.
+        <p className="mx-auto mt-6 max-w-[40rem] text-prose text-fg-secondary md:mx-0">
+          I am a senior at Rice University studying Computer Science. I worked at AWS in
+          Fall 2026 and at LinkedIn in Summer 2026 as a software engineering intern. I am
+          looking for 2027 new-grad software engineering roles.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 md:justify-start">
           <a

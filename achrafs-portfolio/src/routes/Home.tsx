@@ -6,12 +6,12 @@ import ContactSection from "../components/contact/ContactSection";
 
 export default function Home() {
   return (
-    <>
+    <div className="mx-auto w-full max-w-[67.5rem]">
       <HeroSection />
       <ProjectSection />
       <HomeExperienceList />
       <WritingPreview />
       <ContactSection />
-    </>
+    </div>
   );
 }

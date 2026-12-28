@@ -1,6 +1,6 @@
 export default function ContactSection() {
   return (
-    <section id="contact" className="mx-auto mt-section max-w-measure">
+    <section id="contact" className="mt-section w-full max-w-[61.25rem]">
       <h2 className="text-section font-semibold">Contact</h2>
       <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
         <li>
