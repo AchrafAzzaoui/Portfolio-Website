@@ -163,8 +163,9 @@ test("keeps home fragments and cross-route contact links accessible", async ({ p
   await expect(page.locator("#contact")).toBeFocused();
   await expect(page.locator("#contact")).toBeInViewport();
   await expect(page.locator("#contact").getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:aa270@rice.edu");
-  await expect(page.locator("#contact").getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/AchrafAzzaoui");
+  await expect(page.locator("#contact").getByRole("link", { name: "GitHub" })).toHaveCount(0);
   await expect(page.locator("#contact").getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/achraf-azzaoui/");
+  await expect(page.getByRole("banner").getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/AchrafAzzaoui");
   await expect(page.locator("#contact form")).toHaveCount(0);
   await page.reload();
   await expect(page.locator("#contact")).toBeInViewport();

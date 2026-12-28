@@ -99,24 +99,6 @@ export function displayWritingLabel(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1).replace(/-/g, " ");
 }
 
-export function displayWritingType(format: WritingFormat) {
-  if (format === "article") return "Articles";
-  if (format === "essay") return "Essays";
-  return "Notes";
-}
-
-export function filterTriggerLabel(
-  selected: string[],
-  emptyLabel: string,
-  pluralNoun: string,
-  labelFor: (value: string) => string,
-) {
-  if (selected.length === 0) return emptyLabel;
-  if (selected.length === 1) return labelFor(selected[0]);
-  if (selected.length === 2) return `${labelFor(selected[0])} +1`;
-  return `${selected.length} ${pluralNoun}`;
-}
-
 function parseFacetList(params: URLSearchParams, key: string, valid: (value: string) => boolean) {
   const seen = new Set<string>();
   const values: string[] = [];
@@ -179,25 +161,6 @@ function matchesSubjects(entry: WritingEntry, subjects: string[]) {
 
 function matchesFormats(entry: WritingEntry, formats: WritingFormat[]) {
   return formats.length === 0 || formats.includes(entry.format);
-}
-
-export function topicCounts(entries: WritingEntry[], formats: WritingFormat[]) {
-  const counts = new Map<string, number>();
-  for (const entry of entries) {
-    if (!matchesFormats(entry, formats)) continue;
-    for (const tag of entry.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
-  }
-  return counts;
-}
-
-export function typeCounts(entries: WritingEntry[], subjects: string[]) {
-  const counts = new Map<WritingFormat, number>();
-  for (const format of writingFormats) counts.set(format, 0);
-  for (const entry of entries) {
-    if (!matchesSubjects(entry, subjects)) continue;
-    counts.set(entry.format, (counts.get(entry.format) ?? 0) + 1);
-  }
-  return counts;
 }
 
 export function filterAndSortWriting(entries: WritingEntry[], query: WritingArchiveQuery) {

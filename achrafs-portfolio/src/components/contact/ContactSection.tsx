@@ -11,16 +11,6 @@ export default function ContactSection() {
         <li>
           <a
             className="inline-link inline-flex min-h-target items-center"
-            href="https://github.com/AchrafAzzaoui"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        </li>
-        <li>
-          <a
-            className="inline-link inline-flex min-h-target items-center"
             href="https://www.linkedin.com/in/achraf-azzaoui/"
             target="_blank"
             rel="noopener noreferrer"
