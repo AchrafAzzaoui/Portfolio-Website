@@ -4,22 +4,22 @@ const homepageRoles = [
   {
     company: "AWS",
     summary: "Data center technician tool for rack-level bills of materials",
-    period: "September 2026 - December 2026",
+    period: "Sep 2026 – Dec 2026",
   },
   {
     company: "LinkedIn",
     summary: "Agent-driven sales quote mutations",
-    period: "May 2026 - August 2026",
+    period: "May 2026 – Aug 2026",
   },
   {
     company: "Air Alliance",
     summary: "Real-time air-quality monitoring",
-    period: "September 2025 - May 2026",
+    period: "Sep 2025 – May 2026",
   },
   {
     company: "RSM",
     summary: "AI thought leadership generator",
-    period: "June 2025 - August 2025",
+    period: "Jun 2025 – Aug 2025",
   },
 ];
 
