@@ -7,9 +7,9 @@ const titleClass = "text-hero font-display font-semibold";
 
 export function About() {
   return (
-    <div className="mx-auto max-w-measure pt-12">
+    <div className="mx-auto max-w-[67.5rem] pt-12">
       <h1 className={titleClass}>About</h1>
-      <div className="mt-6 space-y-4 text-prose">
+      <div className="mt-6 max-w-measure space-y-4 text-prose">
         <p>
           I am a senior at Rice University studying Computer Science. I worked at AWS in
           Fall 2026 and at LinkedIn in Summer 2026 as a software engineering intern.
@@ -25,12 +25,6 @@ export function About() {
           Assembly Visualizer, designing profitable algorithmic trading strategies for
           the IMC Prosperity trading competition that are somehow not overfit, and
           creating safe, stateful agent harnesses at LinkedIn.
-        </p>
-        <p>
-          I am planning a hashing project about distributing keys across servers. The
-          baseline is to implement several hashing strategies and compare how evenly they
-          spread keys, how many keys move when a server is added or removed, and what
-          lookup, membership updates, and routing metadata cost.
         </p>
         <p>
           Outside of work, I love to read. I would highly recommend Michael Sandel's The
@@ -76,7 +70,9 @@ export function About() {
         </div>
       </section>
 
-      <SkillsSection />
+      <div className="max-w-measure">
+        <SkillsSection />
+      </div>
     </div>
   );
 }
