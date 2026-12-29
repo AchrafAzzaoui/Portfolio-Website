@@ -18,7 +18,7 @@ test("serves clean URLs, per-page metadata, and true 404 responses", async ({ re
   expect((await request.get("/work/signlingo.html", { maxRedirects: 0 })).headers().location)
     .toBe("/work/signlingo");
 
-  for (const path of ["/not-a-page", "/work/not-a-slug", "/writing/not-a-slug", "/work/SignLingo"]) {
+  for (const path of ["/not-a-page", "/work/not-a-slug", "/writing/not-a-slug", "/resources/not-a-slug", "/work/SignLingo"]) {
     const response = await request.get(path);
     expect(response.status()).toBe(404);
     const missingHtml = await response.text();
@@ -39,10 +39,16 @@ test("serves clean URLs, per-page metadata, and true 404 responses", async ({ re
   expect(await article.text()).toContain("<title>Bridging the Gap: Bits, Bytes, and Everything Nice | Achraf Azzaoui</title>");
   expect((await request.get("/library"))?.status()).toBe(200);
   expect((await request.get("/library/future-reading"))?.status()).toBe(200);
+  const resources = await request.get("/resources");
+  expect(resources.status()).toBe(200);
+  expect(await resources.text()).toContain("<title>Resources | Achraf Azzaoui</title>");
+  expect(await resources.text()).not.toContain('<meta name="robots" content="noindex, follow">');
   const sitemap = await request.get("/sitemap.xml");
   const xml = await sitemap.text();
   expect(xml).toContain("<loc>https://achrafazzaoui.vercel.app/work/signlingo</loc>");
   expect(xml).toContain("/writing</loc>");
+  expect(xml).toContain("/resources</loc>");
+  expect(xml).not.toContain("fixture-resource");
   expect(xml).toContain("/writing/articles</loc>");
   expect(xml).toContain("/writing/bridging-the-gap-bits-bytes-and-everything-nice</loc>");
   expect(xml).not.toContain("/writing/essays</loc>");
@@ -250,6 +256,8 @@ test("offers keyboard-friendly mobile navigation and Writing section links", asy
     await expect(dialog.getByRole("link", { name: "Notes" })).toBeVisible();
     await expect(dialog.getByRole("link", { name: "Library" })).toBeVisible();
     await expect(dialog.getByText("Books that have left a significant impression on me, and that I would recommend.")).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Resources" })).toBeVisible();
+    await expect(dialog.getByText("Edtech resources for learning, with notes on each.")).toBeVisible();
     await expect(dialog.getByRole("link", { name: "About" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();

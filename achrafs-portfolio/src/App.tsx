@@ -4,6 +4,7 @@ import SiteShell from "./components/layout/SiteShell";
 import Home from "./routes/Home";
 import { About, NotFound } from "./routes/Pages";
 import Library from "./routes/Library";
+import Resources from "./routes/Resources";
 import Work from "./routes/Work";
 import Writing from "./routes/Writing";
 
@@ -26,6 +27,12 @@ const router = createBrowserRouter([
       { path: "writing/notes", caseSensitive: true, element: <Writing section="notes" /> },
       { path: "library", caseSensitive: true, element: <Library /> },
       { path: "library/future-reading", caseSensitive: true, element: <Library shelf="future" /> },
+      { path: "resources", caseSensitive: true, element: <Resources /> },
+      {
+        path: "resources/:slug",
+        caseSensitive: true,
+        lazy: async () => ({ Component: (await import("./routes/Detail")).ResourceDetail }),
+      },
       {
         path: "writing/:slug",
         caseSensitive: true,

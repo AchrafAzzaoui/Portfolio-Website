@@ -4,10 +4,12 @@ export default function WritingTopics({
   subjects,
   selected,
   onChange,
+  label = "Topics",
 }: {
   subjects: string[];
   selected: string[];
   onChange: (selected: string[]) => void;
+  label?: string;
 }) {
   function toggle(value: string) {
     if (value === "") {
@@ -23,7 +25,7 @@ export default function WritingTopics({
   }))];
 
   return (
-    <div role="group" aria-label="Topics" className="flex min-w-0 flex-wrap items-center gap-1">
+    <div role="group" aria-label={label} className="flex min-w-0 flex-wrap items-center gap-1">
       {topics.map(({ value, label }) => {
         const pressed = value === "" ? selected.length === 0 : selected.includes(value);
         return (

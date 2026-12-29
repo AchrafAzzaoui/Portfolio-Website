@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { assembleContent, parseEntry } from "./content.ts";
+import { assembleContent, assembleResources, parseEntry, parseResource } from "./content.ts";
 import { getSitePages, metadataTags } from "../src/routes/metadata.ts";
 
 const writing = (slug: string, extra = "", date = "2024-02-29", format = "article") =>
@@ -87,4 +87,45 @@ test("checks related content across collections and generates one page per proje
   const published = assembleContent([work("signlingo")]);
   const signlingoPages = getSitePages(published).filter((page) => page.path === "/work/signlingo");
   assert.deepEqual(signlingoPages.map(({ title }) => title), ["Work example"]);
+});
+
+const resource = (slug: string, extra = "") => parseResource(`${slug}.md`, `---
+title: Resource example
+description: Example resource description
+slug: ${slug}
+${extra}
+---
+Example review.`);
+
+test("parses resource front matter and omits drafts from published pages", () => {
+  assert.throws(() => parseResource("missing.md", "Body only"), /front matter/);
+  assert.throws(() => resource("Uppercase"), /slug:/);
+  assert.throws(() => resource("bad-cover", "cover: example.png"), /cover:/);
+  assert.throws(() => resource("unsafe-link", "href: 'javascript:example'"), /href:/);
+  assert.throws(() => parseResource("other-name.md", `---
+title: Example title
+description: Example description
+slug: example
+---
+Example review.`), /match the .md filename/);
+
+  const published = assembleResources([
+    resource("later-title", "tags: [systems]"),
+    resource("draft-resource", "draft: true\ntags: [hidden]"),
+    parseResource("alpha-resource.md", `---
+title: Alpha resource
+description: First alphabetically
+slug: alpha-resource
+tags: [pedagogy]
+cover: /profile.png
+href: https://example.com/alpha
+---
+Alpha review.`),
+  ]);
+  assert.deepEqual(published.map(({ slug }) => slug), ["alpha-resource", "later-title"]);
+  const pages = getSitePages({ work: [], writing: [], resources: published });
+  assert.equal(pages.find((page) => page.path === "/resources")?.title, "Resources");
+  assert.ok(pages.some((page) => page.path === "/resources/alpha-resource"));
+  assert.ok(!pages.some((page) => page.path === "/resources/draft-resource"));
+  assert.equal(pages.find((page) => page.path === "/resources/alpha-resource")?.type, "article");
 });

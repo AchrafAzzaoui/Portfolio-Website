@@ -87,6 +87,12 @@ export const writingMenu = [
     description: "Books that have left a significant impression on me, and that I would recommend.",
     icon: "book",
   },
+  {
+    to: "/resources",
+    title: "Resources",
+    description: "Edtech resources for learning, with notes on each.",
+    icon: "resource",
+  },
 ] as const;
 
 export function writingSectionBySlug(slug: string) {
