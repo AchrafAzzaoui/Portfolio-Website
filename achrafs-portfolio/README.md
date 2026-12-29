@@ -20,8 +20,8 @@ each route, plus `sitemap.xml` and `404.html`. Do not add a catch-all rewrite
 to `index.html`.
 
 `/resume.pdf` is the résumé PDF, and `/resume` redirects there. Writing is in the
-nav, with a menu for the full collection, articles, essays, notes, and the
-library. The writing gallery shows topic filters and a list or grid layout.
+nav, with a menu for the full collection, articles, essays, notes, the library,
+and resources. The writing gallery shows topic filters and a list or grid layout.
 The first published article is Bridging the Gap: Bits, Bytes, and Everything
 Nice. Empty writing pages say that nothing is published yet. Home is a compact
 scan of intro, selected work, recent experience, writing, and contact. About has
@@ -30,13 +30,13 @@ the longer narrative, full timeline, and condensed skills. `/#experience` and
 
 ## Markdown content
 
-Put Markdown in `content/work/<slug>.md` or `content/writing/<slug>.md`.
-Each file needs YAML front matter and a body. Start body headings at `##`.
-Heading links use `#section-<heading-slug>`.
+Put Markdown in `content/work/<slug>.md`, `content/writing/<slug>.md`, or
+`content/resources/<slug>.md`. Each file needs YAML front matter and a body.
+Start body headings at `##`. Heading links use `#section-<heading-slug>`.
 
-Required fields: `title`, `description`, `slug`, `published`, `format`, `tags`.
-Dates are `YYYY-MM` or `YYYY-MM-DD`. Optional `updated` cannot be earlier than
-`published`.
+Work and writing require `title`, `description`, `slug`, `published`, `format`,
+and `tags`. Dates are `YYYY-MM` or `YYYY-MM-DD`. Optional `updated` cannot be
+earlier than `published`.
 
 - Work uses `format: overview` or `format: case-study`, plus `role`, `stack`,
   and `outcome`. Optional `links` are `{label, href}` pairs. Dates mark when
@@ -47,6 +47,10 @@ Dates are `YYYY-MM` or `YYYY-MM-DD`. Optional `updated` cannot be earlier than
   Put article images in `public/` and reference them with a root-relative path,
   such as `/writing-figures/bridging-the-gap/bytes-of-42.png`.
   Books live in `src/data/books.ts`. Read and recommended books appear on `/library`. Planned books go in `futureReadingBooks` and appear on `/library/future-reading`. Optional `cover` is a root-relative image path, such as `/library/tyranny-of-merit.png`. The title is shown below the card, not on the cover.
+- Resources use `title`, `description`, and `slug`. Optional `tags` become the
+  `/resources` filters. Optional `cover` is a root-relative image path, such as
+  `/resources/example.png`. Optional `href` is the resource URL. The Markdown
+  body is the review. Published resources appear on `/resources`.
 - Optional `hero` is `{src, alt, caption?}`. `src` is a root-relative image path.
 - `draft` and `featured` default to `false`. Drafts are not published.
 - Optional `related` uses values like `work/signlingo`.

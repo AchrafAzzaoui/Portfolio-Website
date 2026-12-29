@@ -15,6 +15,7 @@ test("the production build emits public Markdown routes and never ships drafts",
     for (const dir of ["public", "src", "node_modules"]) symlinkSync(join(project, dir), join(fixture, dir), "dir");
     copyFileSync(join(project, "index.html"), join(fixture, "index.html"));
     mkdirSync(writing, { recursive: true });
+    mkdirSync(join(fixture, "content", "resources"), { recursive: true });
     symlinkSync(join(project, "content", "work"), join(fixture, "content", "work"), "dir");
     writeFileSync(join(writing, "published-example.md"), `---
 title: 'Public & "quoted"'
@@ -61,6 +62,8 @@ Unpublished content marker PT4017.`);
     assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/published-example<\/loc>/);
     assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/notes<\/loc>/);
     assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/library<\/loc>/);
+    assert.match(readFileSync(join(dist, "resources.html"), "utf8"), /<title>Resources \| Achraf Azzaoui<\/title>/);
+    assert.match(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/resources<\/loc>/);
     assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/library\/future-reading<\/loc>/);
     assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /\/writing\/articles<\/loc>/);
     assert.doesNotMatch(readFileSync(join(dist, "sitemap.xml"), "utf8"), /unpublished-example/);

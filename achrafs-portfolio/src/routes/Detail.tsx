@@ -1,8 +1,11 @@
 import { Link, useLocation, useParams } from "react-router";
 import ReadingMarkdown from "../components/article/ReadingMarkdown";
 import ReadingPage from "../components/article/ReadingPage";
-import { getRelatedEntry, workEntries, writingEntries } from "../content";
-import { entryPath, formatContentDate, type Collection, type ContentEntry } from "../content/model";
+import { getRelatedEntry, resourceEntries, workEntries, writingEntries } from "../content";
+import {
+  entryPath, formatContentDate, resourcePath,
+  type Collection, type ContentEntry, type ResourceEntry,
+} from "../content/model";
 import { githubTabProps } from "../utils/githubLink";
 import { canonicalPath } from "./metadata";
 import { NotFound } from "./Pages";
@@ -101,4 +104,49 @@ export function WorkDetail() {
 
 export function WritingDetail() {
   return <Detail collection="writing" />;
+}
+
+function ResourceMetadata({ resource }: { resource: ResourceEntry }) {
+  return (
+    <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm text-fg-secondary">
+      {resource.tags.length > 0 && (
+        <ul aria-label="Tags" className="flex flex-wrap gap-x-2 gap-y-1">
+          {resource.tags.map((tag) => (
+            <li key={tag} className="rounded-full bg-surface-muted px-2.5 py-0.5">{displayTag(tag)}</li>
+          ))}
+        </ul>
+      )}
+      {resource.href && (
+        <a className={linkStyle} href={resource.href} target="_blank" rel="noopener noreferrer">
+          Visit resource
+        </a>
+      )}
+    </div>
+  );
+}
+
+export function ResourceDetail() {
+  const { slug } = useParams();
+  const { pathname } = useLocation();
+
+  if (!slug || resourcePath(slug) !== canonicalPath(pathname)) return <NotFound />;
+  const resource = resourceEntries.find((item) => item.slug === slug);
+  if (!resource) return <NotFound />;
+
+  return (
+    <ReadingPage
+      collection="resources"
+      title={resource.title}
+      deck={resource.description}
+      metadata={<ResourceMetadata resource={resource} />}
+      outline={resource.outline}
+    >
+      {resource.cover && (
+        <figure>
+          <img className="w-full max-w-[14.5rem] rounded-lg" src={resource.cover} alt={`Cover of ${resource.title}`} />
+        </figure>
+      )}
+      <ReadingMarkdown body={resource.body} />
+    </ReadingPage>
+  );
 }

@@ -2,6 +2,7 @@ import {
   BookOpen,
   ChevronDown,
   FileText,
+  GraduationCap,
   Library,
   NotebookPen,
   Sprout,
@@ -16,10 +17,13 @@ const icons = {
   essay: Sprout,
   note: NotebookPen,
   book: BookOpen,
+  resource: GraduationCap,
 } as const;
 
 function writingPath(pathname: string) {
-  return pathname === "/writing" || pathname.startsWith("/writing/") || pathname === "/library" || pathname.startsWith("/library/");
+  return pathname === "/writing" || pathname.startsWith("/writing/")
+    || pathname === "/library" || pathname.startsWith("/library/")
+    || pathname === "/resources" || pathname.startsWith("/resources/");
 }
 
 export default function WritingNav({

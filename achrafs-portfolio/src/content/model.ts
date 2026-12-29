@@ -38,10 +38,24 @@ export interface WritingEntry extends Entry {
   format: "article" | "essay" | "note";
 }
 
+export interface ResourceEntry {
+  collection: "resources";
+  slug: string;
+  title: string;
+  description: string;
+  tags: string[];
+  draft: boolean;
+  cover?: string;
+  href?: string;
+  body: string;
+  outline: OutlineHeading[];
+}
+
 export type ContentEntry = WorkEntry | WritingEntry;
 export interface PublishedContent {
   work: WorkEntry[];
   writing: WritingEntry[];
+  resources: ResourceEntry[];
 }
 
 export const writingSectionSlugs = ["articles", "essays", "notes"] as const;
@@ -49,6 +63,10 @@ export type WritingSectionSlug = (typeof writingSectionSlugs)[number];
 
 export function entryPath(collection: Collection, slug: string) {
   return `/${collection}/${slug}`;
+}
+
+export function resourcePath(slug: string) {
+  return `/resources/${slug}`;
 }
 
 export function writingSectionPath(format: WritingEntry["format"]) {

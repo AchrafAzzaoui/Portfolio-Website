@@ -4,8 +4,16 @@ import { Link } from "react-router";
 import type { Collection, OutlineHeading } from "../../content/model";
 import TableOfContents from "./TableOfContents";
 
+type ReadingCollection = Collection | "resources";
+
+const backLinks: Record<ReadingCollection, string> = {
+  work: "All work",
+  writing: "All writing",
+  resources: "All resources",
+};
+
 type Props = {
-  collection: Collection;
+  collection: ReadingCollection;
   title: string;
   deck: string;
   metadata?: ReactNode;
@@ -24,7 +32,7 @@ export default function ReadingPage({ collection, title, deck, metadata, outline
           className="inline-flex min-h-target items-center gap-2 text-sm font-medium text-accent hover:underline"
         >
           <ArrowLeft size={16} aria-hidden="true" />
-          {collection === "work" ? "All work" : "All writing"}
+          {backLinks[collection]}
         </Link>
         <h1 className="mt-4 text-pretty text-section font-semibold">{title}</h1>
         <p className="mt-4 text-pretty text-prose text-fg-secondary">{deck}</p>

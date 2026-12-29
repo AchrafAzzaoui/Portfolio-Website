@@ -31,6 +31,8 @@ test("lists the published article and keeps empty writing sections honest", asyn
   await expect(menu.getByText("Short notes on things I am still working through.")).toBeVisible();
   await expect(menu.getByRole("menuitem", { name: "Library" })).toBeVisible();
   await expect(menu.getByText("Books that have left a significant impression on me, and that I would recommend.")).toBeVisible();
+  await expect(menu.getByRole("menuitem", { name: "Resources" })).toBeVisible();
+  await expect(menu.getByText("Edtech resources for learning, with notes on each.")).toBeVisible();
   const menuBox = await menu.boundingBox();
   expect(menuBox).not.toBeNull();
   expect(menuBox!.x).toBeGreaterThanOrEqual(0);
